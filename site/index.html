@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Community College Salary Dashboard</title>
-<meta name="description" content="Free public benchmarking of faculty pay at all 48 Illinois community colleges, from ICCB and BLS public data.">
+<meta name="description" content="Free public benchmarking of pay for presidents, administrators, faculty, professional staff and support staff at all 48 Illinois community colleges, from ICCB and BLS public data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 
   <section class="card" aria-labelledby="class-title">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline">
-      <h2 id="class-title" style="font-size:22px">Pay by job classification</h2>
+      <h2 id="class-title" style="font-size:22px">Pay by employee group</h2>
       <span class="small muted" id="class-group"></span>
     </div>
     <div class="table-wrap">
@@ -37,14 +37,14 @@
         <caption id="class-caption"></caption>
         <thead>
           <tr>
-            <th scope="col">Classification</th>
-            <th scope="col">Year</th>
+            <th scope="col">Employee group</th>
             <th scope="col" class="num" id="class-col-mine">This college</th>
             <th scope="col" class="num">Full-time staff</th>
             <th scope="col" class="num">Group median</th>
             <th scope="col" class="num">Vs. median</th>
             <th scope="col" class="num">Rank in group</th>
-            <th scope="col" class="num"><abbr title="Divided by this college's average full-time faculty salary in the same year" style="text-decoration:none">Times faculty average</abbr></th>
+            <th scope="col" class="num" id="class-col-raise">Latest raise</th>
+            <th scope="col" class="num" id="class-col-real">Real change since FY2019</th>
           </tr>
         </thead>
         <tbody id="class-rows"></tbody>
@@ -53,8 +53,8 @@
     <p class="small muted" style="margin:0" id="class-notes"></p>
   </section>
 
-  <h2 style="font-size:20px;margin:6px 0 0">Faculty pay highlights</h2>
-  <section class="grid-cards" id="home-cards" aria-label="Faculty pay highlights"></section>
+  <h2 style="font-size:20px;margin:6px 0 0" id="cards-title">How each group's pay has kept up with inflation</h2>
+  <section class="grid-cards" id="home-cards" aria-labelledby="cards-title"></section>
 
   <section class="grid-2">
     <div class="card">
@@ -68,7 +68,7 @@
     </div>
     <div class="card">
       <h2 style="font-size:20px">About this dashboard</h2>
-      <p style="margin:0">A free, public tool for comparing faculty pay at all 48 Illinois public community colleges, built from Illinois Community College Board (ICCB) salary reports and U.S. Bureau of Labor Statistics inflation data. Every figure links to its source table and year.</p>
+      <p style="margin:0">A free, public tool for comparing pay for every employee group (presidents, administrators, faculty, professional staff and support staff) at all 48 Illinois public community colleges, built from Illinois Community College Board (ICCB) salary reports and U.S. Bureau of Labor Statistics inflation data. Every figure links to its source table and year.</p>
       <p style="margin:0">Anyone can use it, copy it or build on it. The code is MIT-licensed and the compiled data is CC BY 4.0. <a href="sources.html">Sources and methods</a></p>
     </div>
   </section>

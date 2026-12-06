@@ -39,7 +39,7 @@
       el("p", { text: "Group medians are simple medians of the comparison colleges, excluding the selected college. Statewide medians cover every district that reported. ICCB's own statewide averages, where shown, are as ICCB printed them." }),
       el("h2", { text: "Limits" }),
       el("ul", {},
-        el("li", { text: "Average salaries change when the faculty mix changes, even if no one's pay changes. Schedule points and raises are better for like-for-like comparisons." }),
+        el("li", { text: "Average salaries change when the mix of staff changes, even if no one's pay changes. Schedule points and raises are better for like-for-like comparisons." }),
         el("li", { text: "ICCB reports data year by fiscal year (July 1 to June 30). Base salary tables describe the current year; total pay paid lags one year, so FY2024 total pay is in the FY2025 Salary Report. Source lines on the site name both the report and the data year." }),
         el("li", { text: "ICCB's total-pay figures drop statewide in FY2023 while base salaries kept rising, with no explanation from ICCB. Treat changes in total pay or extra pay across FY2022 to FY2023 with caution." }),
         el("li", { text: "Notes next to a value come from ICCB's own footnotes (for example interim presidents) or from a review of values that look like reporting errors, such as schedule points out of order. The reviewed notes are in data/reference/source-notes.csv." }),
