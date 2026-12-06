@@ -6,7 +6,45 @@ produced by extract_salary_report.py. Units: usd, usd_per_ch, pct.
 
 SOURCE = "ICCB Annual Salary Report"
 
+CLASS = "Pay by job classification"
+
 METRICS = [
+    {
+        "id": "president_salary", "family": CLASS,
+        "label": "President (chief executive) salary",
+        "title": "Annual salary of the district executive officer (president or chancellor)",
+        "short": "president's salary",
+        "unit": "usd", "adjust": True, "source": SOURCE,
+        "definition": "Annual salary of the district's chief executive officer, usually the president (chancellor at City Colleges of Chicago), "
+                      "as reported to ICCB. Base salary only; deferred compensation, housing, car and other benefits are not included.",
+    },
+    {
+        "id": "admin_avg", "family": CLASS,
+        "label": "Administrators: average salary",
+        "title": "Average contractual base salary, administrative staff",
+        "short": "average administrator salary",
+        "unit": "usd", "adjust": True, "source": SOURCE,
+        "definition": "Average contractual base salary of all full-time administrative staff, including the president. Mostly 12-month contracts.",
+    },
+    {
+        "id": "prof_avg_12mo", "family": CLASS,
+        "label": "Professional staff: average salary (12-month)",
+        "title": "Average contractual base salary, other (nonteaching) professional staff, 12-month contracts",
+        "short": "average professional staff salary",
+        "unit": "usd", "adjust": True, "source": SOURCE,
+        "definition": "Average contractual base salary of full-time nonteaching professional staff on 12-month contracts: professional and technical, "
+                      "academic support and supervisory staff who are not administrators. This is the group ICCB uses in its Data Book.",
+    },
+    {
+        "id": "classified_total_paid", "family": CLASS,
+        "label": "Support (classified) staff: average total pay",
+        "title": "Average total salary actually paid, full-time classified (support) staff",
+        "short": "average support staff pay",
+        "unit": "usd", "adjust": True, "source": SOURCE,
+        "definition": "Average total salary actually paid over the fiscal year to full-time classified staff, such as clerical, maintenance, "
+                      "security and technical support staff. ICCB publishes no contractual base salary for this group, so this is total pay, "
+                      "including any overtime, and it is reported one year later than the other groups.",
+    },
     {
         "id": "ft_avg_9mo", "family": "Full-time faculty pay",
         "label": "Average base salary (9-month)",

@@ -27,7 +27,34 @@
     </div>
   </section>
 
-  <section class="grid-cards" id="home-cards" aria-label="Summary"></section>
+  <section class="card" aria-labelledby="class-title">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline">
+      <h2 id="class-title" style="font-size:22px">Pay by job classification</h2>
+      <span class="small muted" id="class-group"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption id="class-caption"></caption>
+        <thead>
+          <tr>
+            <th scope="col">Classification</th>
+            <th scope="col">Year</th>
+            <th scope="col" class="num" id="class-col-mine">This college</th>
+            <th scope="col" class="num">Full-time staff</th>
+            <th scope="col" class="num">Group median</th>
+            <th scope="col" class="num">Vs. median</th>
+            <th scope="col" class="num">Rank in group</th>
+            <th scope="col" class="num"><abbr title="Divided by this college's average full-time faculty salary in the same year" style="text-decoration:none">Times faculty average</abbr></th>
+          </tr>
+        </thead>
+        <tbody id="class-rows"></tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin:0" id="class-notes"></p>
+  </section>
+
+  <h2 style="font-size:20px;margin:6px 0 0">Faculty pay highlights</h2>
+  <section class="grid-cards" id="home-cards" aria-label="Faculty pay highlights"></section>
 
   <section class="grid-2">
     <div class="card">

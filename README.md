@@ -11,6 +11,9 @@ A free, public dashboard for comparing faculty pay at Illinois public community 
 
 | Measure | Source | Years |
 | --- | --- | --- |
+| President (district executive officer) salary | ICCB Salary Report, Table 16 | FY2016–FY2026 |
+| Average salary of administrators; of 12-month professional staff | ICCB Salary Report, Tables 14 and 12 | FY2016–FY2026 |
+| Average total pay of support (classified) staff | ICCB Salary Report, Table 21 | FY2015–FY2025 |
 | Average and median 9-month base salary, full-time faculty | ICCB Salary Report, Table 2 | FY2016–FY2026 |
 | Salary schedule points: MA+0 start, MA+0 at 5 years, MA max hours at 5 years, top of schedule | ICCB Salary Report, Table 7 | FY2016–FY2026 |
 | Average raise, teaching faculty | ICCB Salary Report, Table 19 | FY2016–FY2026 |
@@ -23,7 +26,7 @@ ICCB reports salaries by district, so City Colleges of Chicago (7 colleges) and 
 
 ### Pages
 
-- **Home:** pick your college; summary cards with rank in its comparison group.
+- **Home:** pick your college; pay by job classification (president, administrators, faculty, professional staff, support staff) with rank in its comparison group, then faculty pay highlights.
 - **Compare:** one measure, one year, a ranked bar chart and data table against a comparison group, with a plain-language headline, print-ready one-page sheet, CSV download and a shareable link.
 - **Groups:** build a custom comparison group with a one-line reason for each college. Groups are saved in your browser and carried in the page link, so sending the link shares the group.
 - **Sources and methods:** every source file with its download date, the inflation method, the comparison group rules, and definitions.

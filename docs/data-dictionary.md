@@ -21,6 +21,10 @@ One row per district, measure and fiscal year, extracted from the ICCB Annual Sa
 | `sched_ma_min`, `sched_ma_5yr`, `sched_ma_max_5yr`, `sched_doc_max` | dollars | 7 |
 | `raise_admin_pct`, `raise_pct` (teaching faculty), `raise_otherprof_pct`, `raise_classified_pct` | percent | 19 |
 | `total_base`, `total_paid`, `extra_pay` | dollars | 20 |
+| `president_salary`, `president_count` (people in the post that year) | dollars, headcount | 16 |
+| `admin_count`, `admin_low` … `admin_avg` | as for faculty | 14 |
+| `prof_count_12mo`, `prof_low_12mo` … `prof_avg_12mo` | as for faculty | 12 |
+| `admin_total_paid`, `prof_total_paid`, `classified_total_paid` (prior fiscal year) | dollars | 21 |
 | `extra_pay_pct` | percent of base | 20 |
 
 ## data/processed/cpi_fiscal_year.csv

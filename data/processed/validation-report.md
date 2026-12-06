@@ -2,7 +2,7 @@
 
 Salary Reports: FY2016 to FY2026, 39 districts. CPI through FY2026.
 
-**PASSED**: 99 checks passed, 0 failed, 8 warnings, 0 extraction issues.
+**PASSED**: 132 checks passed, 0 failed, 8 warnings, 0 extraction issues.
 
 ## Warnings (shown as flags on the site)
 
@@ -28,6 +28,39 @@ Salary Reports: FY2016 to FY2026, 39 districts. CPI through FY2026.
 - FY2024 weighted average 9-month base salary: 89,420.6 vs ICCB 89,420.0
 - FY2025 weighted average 9-month base salary: 93,027.3 vs ICCB 93,027.0
 - FY2026 weighted average 9-month base salary: 95,924.4 vs ICCB 95,924.0
+- FY2016 weighted president (district executive officer) salary: 208,775.4 vs ICCB 208,775.0
+- FY2017 weighted president (district executive officer) salary: 211,169.2 vs ICCB 211,169.0
+- FY2018 weighted president (district executive officer) salary: 215,735.8 vs ICCB 215,736.0
+- FY2019 weighted president (district executive officer) salary: 222,896.7 vs ICCB 222,897.0
+- FY2020 weighted president (district executive officer) salary: 223,875.8 vs ICCB 223,876.0
+- FY2021 weighted president (district executive officer) salary: 225,576.4 vs ICCB 225,576.0
+- FY2022 weighted president (district executive officer) salary: 232,752.6 vs ICCB 232,753.0
+- FY2023 weighted president (district executive officer) salary: 242,499.4 vs ICCB 242,499.0
+- FY2024 weighted president (district executive officer) salary: 246,642.1 vs ICCB 246,642.0
+- FY2025 weighted president (district executive officer) salary: 253,161.9 vs ICCB 253,162.0
+- FY2026 weighted president (district executive officer) salary: 267,889.1 vs ICCB 267,889.0
+- FY2016 weighted administrator average salary: 94,435.4 vs ICCB 94,435.0
+- FY2017 weighted administrator average salary: 97,205.0 vs ICCB 97,205.0
+- FY2018 weighted administrator average salary: 100,227.6 vs ICCB 100,228.0
+- FY2019 weighted administrator average salary: 101,343.9 vs ICCB 101,344.0
+- FY2020 weighted administrator average salary: 102,964.6 vs ICCB 102,965.0
+- FY2021 weighted administrator average salary: 103,673.4 vs ICCB 103,673.0
+- FY2022 weighted administrator average salary: 106,318.8 vs ICCB 106,319.0
+- FY2023 weighted administrator average salary: 108,903.9 vs ICCB 108,904.0
+- FY2024 weighted administrator average salary: 111,502.8 vs ICCB 111,503.0
+- FY2025 weighted administrator average salary: 114,668.2 vs ICCB 114,668.0
+- FY2026 weighted administrator average salary: 120,097.9 vs ICCB 120,098.0
+- FY2016 weighted 12-month professional staff average salary: 56,447.5 vs ICCB 56,447.0
+- FY2017 weighted 12-month professional staff average salary: 57,561.4 vs ICCB 57,561.0
+- FY2018 weighted 12-month professional staff average salary: 58,396.2 vs ICCB 58,396.0
+- FY2019 weighted 12-month professional staff average salary: 59,029.7 vs ICCB 59,030.0
+- FY2020 weighted 12-month professional staff average salary: 60,037.8 vs ICCB 60,038.0
+- FY2021 weighted 12-month professional staff average salary: 60,992.6 vs ICCB 60,993.0
+- FY2022 weighted 12-month professional staff average salary: 62,118.8 vs ICCB 62,119.0
+- FY2023 weighted 12-month professional staff average salary: 63,340.2 vs ICCB 63,340.0
+- FY2024 weighted 12-month professional staff average salary: 65,537.4 vs ICCB 65,537.0
+- FY2025 weighted 12-month professional staff average salary: 67,832.2 vs ICCB 67,832.0
+- FY2026 weighted 12-month professional staff average salary: 70,453.7 vs ICCB 70,454.0
 - FY2016 pt_rate_ch average of reporting districts: 733.1 vs ICCB 733.0
 - FY2017 pt_rate_ch average of reporting districts: 743.2 vs ICCB 743.0
 - FY2018 pt_rate_ch average of reporting districts: 767.7 vs ICCB 768.0
