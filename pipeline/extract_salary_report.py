@@ -127,6 +127,19 @@ def extract_president(pages: list[str], path: Path, fy: int, names: dict[str, st
                         break
             if district and district not in seen:
                 seen.add(district)
+                # Chief Campus Administrator: a salary ending between that heading
+                # and the Chief Finance Officer heading (numbers are right-aligned).
+                cfo = head.find("Chief Finance Officer")
+                for tm in TOKEN_RE.finditer(ln, end):
+                    t = tm.group(0)
+                    v = None if t in MISSING else float(re.sub(r"[,$\s]", "", t))
+                    if v is not None and v >= 20000 and cutoff <= tm.end() < cfo:
+                        nxt = TOKEN_RE.search(ln, tm.end())
+                        cnt = float(nxt.group(0).strip()) if nxt and nxt.group(0).strip().isdigit() else None
+                        for measure, val in (("campus_admin_salary", v), ("campus_admin_count", cnt)):
+                            rows.append(dict(fy=fy, district=district, measure=measure, value=val,
+                                             report=path.name, table=table, page=pno, kind="district"))
+                        break
                 vals = [v for v in tokens(ln[end:cutoff].lstrip("*")) if v is not None]
                 sal = vals[0] if vals and vals[0] >= 20000 else None
                 # "#" = people who held the post during the year; ICCB's
@@ -136,6 +149,11 @@ def extract_president(pages: list[str], path: Path, fy: int, names: dict[str, st
                     rows.append(dict(fy=fy, district=district, measure=measure, value=v,
                                      report=path.name, table=table, page=pno, kind="district"))
             elif total:
+                cfo = head.find("Chief Finance Officer")
+                camp = [v for v in tokens(ln[cutoff:cfo + 4]) if v is not None]
+                if camp:
+                    rows.append(dict(fy=fy, district="state", measure="campus_admin_salary", value=camp[0],
+                                     report=path.name, table=table, page=pno, kind="published_average"))
                 vals = [v for v in tokens(ln[:cutoff]) if v is not None]
                 if vals:
                     rows.append(dict(fy=fy, district="state", measure="president_salary", value=vals[0],

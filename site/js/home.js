@@ -34,7 +34,7 @@
 
   // Job classifications, in the order bargaining teams asked for.
   const CLASSES = [
-    ["president_salary", "President"],
+    ["college_president_salary", "President"],
     ["admin_avg", "Administrators (average)"],
     ["ft_avg_9mo", "Full-time faculty (average, 9-month)"],
     ["prof_avg_12mo", "Professional staff (average, 12-month)"],
@@ -44,7 +44,13 @@
   function renderClassifications(data, c, group) {
     document.getElementById("class-group").textContent = "Compared with " + group.name;
     document.getElementById("class-col-mine").textContent = c.short_name;
-    const rows = CLASSES.filter(([id]) => data.metricById[id]).map(([id, label]) => {
+    // Multi-college districts (City Colleges, Illinois Eastern) also have a chancellor
+    // over the college presidents; show that post on its own row, first.
+    const classes = c.colleges.length > 1
+      ? [["president_salary", "Chancellor (district chief executive)"]].concat(
+          CLASSES.map(([id, label]) => id === "college_president_salary" ? [id, "College presidents (average)"] : [id, label]))
+      : CLASSES;
+    const rows = classes.filter(([id]) => data.metricById[id]).map(([id, label]) => {
       const m = data.metricById[id];
       const fy = latestYear(data, id);
       const v = D.rawValue(data, id, fy, c.id);
@@ -74,7 +80,8 @@
       "Source: ICCB Annual Salary Report, tables as listed. Averages are for full-time staff. “Times faculty average” divides each figure by this college's average 9-month faculty salary in the same year. " +
       "Support staff pay is total pay actually paid, the only classified-staff pay ICCB publishes, and runs one year behind; " +
       "ICCB's total-pay figures dropped statewide in FY2023 with no explanation, so compare them with earlier years with care. " +
-      (c.colleges.length > 1 ? c.name + " reports to ICCB as one district (" + c.colleges.length + " colleges), so the president row is the district's chief executive (chancellor). " : "") +
+      (c.colleges.length > 1 ? c.name + " has a chancellor over " + c.colleges.length + " colleges, each with its own president. " +
+        "The college presidents' average is compared with other colleges' presidents, head of college to head of college; the chancellor is compared with other districts' chief executives, who in one-college districts are the presidents. " : "") +
       "Rank 1 is the highest.";
   }
 
