@@ -1,9 +1,9 @@
 # Community College Salary Dashboard
 
-A free, public dashboard for comparing faculty pay at Illinois public community colleges, built for bargaining teams and anyone else who wants a defensible comparison on paper. It covers all 39 community college districts (48 colleges), using public records from the Illinois Community College Board (ICCB) and the U.S. Bureau of Labor Statistics (BLS).
+A free, public dashboard for comparing pay for every employee group (presidents, administrators, faculty, professional staff and support staff) at Illinois public community colleges, built for bargaining teams and anyone else who wants a defensible comparison on paper. It covers all 39 community college districts (48 colleges), using public records from the Illinois Community College Board (ICCB) and the U.S. Bureau of Labor Statistics (BLS).
 
 - **Live site:** published to GitHub Pages from `main` (see [Publishing](#publishing)).
-- **Who it is for:** union bargaining teams, faculty, administrators, journalists and researchers. There are no logins; everything on the site is public.
+- **Who it is for:** union bargaining teams, all college employees, journalists and researchers. There are no logins; everything on the site is public.
 
 > Figures are compiled from public records, may contain errors, and are not an official statement of CCCTU Local 1600, IFT or any college. Check the linked source before relying on a figure.
 
@@ -17,7 +17,7 @@ A free, public dashboard for comparing faculty pay at Illinois public community 
 | Average total pay of support (classified) staff | ICCB Salary Report, Table 21 | FY2015–FY2025 |
 | Average and median 9-month base salary, full-time faculty | ICCB Salary Report, Table 2 | FY2016–FY2026 |
 | Salary schedule points: MA+0 start, MA+0 at 5 years, MA max hours at 5 years, top of schedule | ICCB Salary Report, Table 7 | FY2016–FY2026 |
-| Average raise, teaching faculty | ICCB Salary Report, Table 19 | FY2016–FY2026 |
+| Average raise for administrators, teaching faculty, professional staff and support staff | ICCB Salary Report, Table 19 | FY2016–FY2026 |
 | Average total pay including overload and extra assignments; extra pay as % of base | ICCB Salary Report, Table 20 | FY2015–FY2025 |
 | Part-time rate, overload rate and summer rate per credit hour | ICCB Salary Report, Table 5 | FY2016–FY2026 |
 
@@ -27,7 +27,7 @@ ICCB reports salaries by district, so City Colleges of Chicago (7 colleges) and 
 
 ### Pages
 
-- **Home:** pick your college; pay by job classification (president, administrators, faculty, professional staff, support staff) with rank in its comparison group, then faculty pay highlights.
+- **Home:** pick your college; pay by job classification (president, administrators, faculty, professional staff, support staff) with rank in its comparison group, latest raise and change since FY2019 after inflation, then one inflation card per group.
 - **Compare:** one measure, one year, a ranked bar chart and data table against a comparison group, with a plain-language headline, print-ready one-page sheet, CSV download and a shareable link.
 - **Groups:** build a custom comparison group with a one-line reason for each college. Groups are saved in your browser and carried in the page link, so sending the link shares the group.
 - **Sources and methods:** every source file with its download date, the inflation method, the comparison group rules, and definitions.

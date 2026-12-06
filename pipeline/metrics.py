@@ -6,7 +6,9 @@ produced by extract_salary_report.py. Units: usd, usd_per_ch, pct.
 
 SOURCE = "ICCB Annual Salary Report"
 
-CLASS = "Pay by job classification"
+CLASS = "Pay by employee group"
+RAISES = "Raises by employee group"
+FACULTY = "Faculty: more measures"
 
 METRICS = [
     {
@@ -58,8 +60,8 @@ METRICS = [
                       "including any overtime, and it is reported one year later than the other groups.",
     },
     {
-        "id": "ft_avg_9mo", "family": "Full-time faculty pay",
-        "label": "Average base salary (9-month)",
+        "id": "ft_avg_9mo", "family": CLASS,
+        "label": "Faculty: average salary (9-month)",
         "title": "Average contractual base salary, full-time faculty, 9-month contracts",
         "short": "average full-time faculty base salary",
         "unit": "usd", "adjust": True, "source": SOURCE,
@@ -67,15 +69,15 @@ METRICS = [
                       "Excludes overload and extra-duty pay. Averages shift when senior faculty retire or new faculty are hired.",
     },
     {
-        "id": "ft_median_9mo", "family": "Full-time faculty pay",
-        "label": "Median base salary (9-month)",
+        "id": "ft_median_9mo", "family": FACULTY,
+        "label": "Faculty: median salary (9-month)",
         "title": "Median contractual base salary, full-time faculty, 9-month contracts",
         "short": "median full-time faculty base salary",
         "unit": "usd", "adjust": True, "source": SOURCE,
         "definition": "Middle base salary of full-time teaching faculty on 9-month contracts. Less affected by a few very high or low salaries.",
     },
     {
-        "id": "sched_ma_min", "family": "Salary schedule",
+        "id": "sched_ma_min", "family": FACULTY,
         "label": "Schedule: master's, starting (MA+0)",
         "title": "Salary schedule, master's degree, no additional hours, no experience",
         "short": "starting salary with a master's degree",
@@ -84,7 +86,7 @@ METRICS = [
                       "no hours beyond it and no experience. From the schedule, not from salaries actually paid.",
     },
     {
-        "id": "sched_ma_5yr", "family": "Salary schedule",
+        "id": "sched_ma_5yr", "family": FACULTY,
         "label": "Schedule: master's, 5 years (MA+0)",
         "title": "Salary schedule, master's degree, no additional hours, 5 years' experience",
         "short": "schedule salary for a master's degree with 5 years' experience",
@@ -92,7 +94,7 @@ METRICS = [
         "definition": "Schedule salary for a master's degree with no additional hours and 5 years' experience.",
     },
     {
-        "id": "sched_ma_max_5yr", "family": "Salary schedule",
+        "id": "sched_ma_max_5yr", "family": FACULTY,
         "label": "Schedule: master's max hours, 5 years",
         "title": "Salary schedule, master's degree, maximum hours, 5 years' experience",
         "short": "schedule salary for a master's degree with maximum hours and 5 years' experience",
@@ -100,7 +102,7 @@ METRICS = [
         "definition": "Schedule salary for a master's degree in the highest credit-hour lane, with 5 years' experience.",
     },
     {
-        "id": "sched_doc_max", "family": "Salary schedule",
+        "id": "sched_doc_max", "family": FACULTY,
         "label": "Schedule: top salary (doctorate, max)",
         "title": "Salary schedule, highest salary: doctorate, maximum hours and experience",
         "short": "top-of-schedule salary",
@@ -108,8 +110,8 @@ METRICS = [
         "definition": "The highest salary on the schedule: doctorate, maximum hours, maximum experience.",
     },
     {
-        "id": "raise_pct", "family": "Full-time faculty pay",
-        "label": "Average raise, teaching faculty",
+        "id": "raise_pct", "family": RAISES,
+        "label": "Average raise: faculty",
         "title": "Mean percentage salary increase, teaching faculty (9 and 12 months)",
         "short": "average faculty raise",
         "unit": "pct", "adjust": False, "source": SOURCE,
@@ -117,7 +119,7 @@ METRICS = [
                       "Includes step and lane movement as well as across-the-board raises.",
     },
     {
-        "id": "total_paid", "family": "Total pay and overload",
+        "id": "total_paid", "family": FACULTY,
         "label": "Average total pay incl. overload",
         "title": "Average total salary actually paid to full-time faculty, including overload and extra assignments",
         "short": "average total pay for full-time faculty",
@@ -127,7 +129,7 @@ METRICS = [
                       "ICCB publishes this one year later than base salaries.",
     },
     {
-        "id": "extra_pay_pct", "family": "Total pay and overload",
+        "id": "extra_pay_pct", "family": FACULTY,
         "label": "Extra pay as % of base",
         "title": "Overload and extra-assignment pay as a percentage of base salary, full-time faculty",
         "short": "extra pay as a share of base salary",
@@ -136,7 +138,7 @@ METRICS = [
         "definition": "Average total salary paid minus average contractual base salary, as a percentage of base salary.",
     },
     {
-        "id": "pt_rate_ch", "family": "Part-time and overload rates",
+        "id": "pt_rate_ch", "family": FACULTY,
         "label": "Adjunct rate per credit hour",
         "title": "Average part-time faculty pay per semester credit hour",
         "short": "adjunct pay per credit hour",
@@ -144,7 +146,7 @@ METRICS = [
         "definition": "Average rate paid to part-time faculty per semester credit hour taught.",
     },
     {
-        "id": "overload_rate_ch", "family": "Part-time and overload rates",
+        "id": "overload_rate_ch", "family": FACULTY,
         "label": "Overload rate per credit hour",
         "title": "Full-time faculty overload rate per semester credit hour, academic year",
         "short": "overload rate per credit hour",
@@ -152,7 +154,7 @@ METRICS = [
         "definition": "Rate paid to full-time faculty per semester credit hour of overload teaching during the academic year.",
     },
     {
-        "id": "summer_rate_ch", "family": "Part-time and overload rates",
+        "id": "summer_rate_ch", "family": FACULTY,
         "label": "Summer rate per credit hour",
         "title": "Full-time faculty rate per semester credit hour, summer term",
         "short": "summer rate per credit hour",
@@ -160,5 +162,26 @@ METRICS = [
         "definition": "Rate paid to full-time faculty per semester credit hour taught in the summer term.",
     },
 ]
+
+RAISE_DEF = ("Mean percentage increase in contractual base salary for continuing {who} employed in the same group for all of the prior year. "
+             "Includes step and lane movement as well as across-the-board raises.")
+METRICS += [
+    {"id": "raise_admin_pct", "family": RAISES, "label": "Average raise: administrators",
+     "title": "Mean percentage salary increase, administrators", "short": "average administrator raise",
+     "unit": "pct", "adjust": False, "source": SOURCE, "definition": RAISE_DEF.format(who="administrators")},
+    {"id": "raise_otherprof_pct", "family": RAISES, "label": "Average raise: professional staff",
+     "title": "Mean percentage salary increase, other (nonteaching) professional staff", "short": "average professional staff raise",
+     "unit": "pct", "adjust": False, "source": SOURCE, "definition": RAISE_DEF.format(who="nonteaching professional staff")},
+    {"id": "raise_classified_pct", "family": RAISES, "label": "Average raise: support staff",
+     "title": "Mean percentage salary increase, classified (support) staff", "short": "average support staff raise",
+     "unit": "pct", "adjust": False, "source": SOURCE, "definition": RAISE_DEF.format(who="classified (support) staff")},
+]
+
+# Display order: the five employee groups first, then raises, then faculty detail.
+_FAMILY_ORDER = [CLASS, RAISES, FACULTY]
+_CLASS_ORDER = ["college_president_salary", "president_salary", "admin_avg", "ft_avg_9mo", "prof_avg_12mo", "classified_total_paid",
+                "raise_admin_pct", "raise_pct", "raise_otherprof_pct", "raise_classified_pct"]
+METRICS.sort(key=lambda m: (_FAMILY_ORDER.index(m["family"]),
+                            _CLASS_ORDER.index(m["id"]) if m["id"] in _CLASS_ORDER else 99))
 
 MEASURE_TABLE_KEYS = {m["id"]: m["id"] for m in METRICS}
