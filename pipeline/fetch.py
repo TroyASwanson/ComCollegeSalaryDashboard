@@ -115,6 +115,13 @@ def store(manifest, rel: str, source: str, url: str, data: bytes) -> None:
     print(f"  saved {rel} ({len(data):,} bytes)")
 
 
+def safe_name(name: str) -> str:
+    """'Table IV-1 – Annual FTE….xlsx' -> 'table-iv-1-annual-fte….xlsx'."""
+    stem, dot, ext = name.rpartition(".")
+    stem = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
+    return f"{stem[:80].rstrip('-')}.{ext.lower()}"
+
+
 def candidate_salary_urls(fy: int) -> list[str]:
     yy = f"{fy % 100:02d}"
     urls = [
@@ -170,7 +177,7 @@ def fetch_databook(manifest, force: bool) -> None:
         links = sorted(set(re.findall(r'href="([^"]+\.xlsx?)"', r.text, flags=re.I)))
         for href in links:
             url = urllib.parse.urljoin(page, href)
-            name = Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).name
+            name = safe_name(Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).name)
             rel = f"iccb/databook/2026/{name}"
             if rel in manifest and (RAW / rel).exists() and not force:
                 continue
