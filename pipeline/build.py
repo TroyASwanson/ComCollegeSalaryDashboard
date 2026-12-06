@@ -41,8 +41,13 @@ CPI_AREAS = {
     "national": ("CUUR0000SA0", "U.S. city average"),
 }
 REGION_NAMES = {"cook": "Cook County", "collar": "collar counties (DuPage, Kane, Lake, McHenry, Will)", "downstate": "downstate"}
-COUNT_MEASURES = {"ft_avg_9mo": "ft_count_9mo", "admin_avg": "admin_count", "prof_avg_12mo": "prof_count_12mo", "president_salary": "president_count"}
+COUNT_MEASURES = {"ft_avg_9mo": "ft_count_9mo", "admin_avg": "admin_count", "prof_avg_12mo": "prof_count_12mo",
+                  "president_salary": "president_count", "college_president_salary": "college_president_count"}
 DEFAULT_DISTRICT = "508"  # City Colleges of Chicago (CCCTU Local 1600)
+
+
+def poss(name: str) -> str:
+    return name + ("'" if name.endswith("s") else "'s")
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -141,6 +146,8 @@ def validate(values, published, counts, districts) -> tuple[list[str], list[str]
     fails, warns, passed = [], [], []
     ids = {d["id"] for d in districts}
     for (measure, fy), vals in sorted(values.items()):
+        if measure.startswith("campus_admin_"):
+            continue  # reported only by multi-college districts
         missing = ids - set(vals)
         if missing:
             fails.append(f"{measure} FY{fy}: districts missing from table: {', '.join(sorted(missing))}")
@@ -154,7 +161,8 @@ def validate(values, published, counts, districts) -> tuple[list[str], list[str]
     # Headcount-weighted averages for the other job classifications.
     for measure, count_measure, label in (("president_salary", "president_count", "president (district executive officer) salary"),
                                           ("admin_avg", "admin_count", "administrator average salary"),
-                                          ("prof_avg_12mo", "prof_count_12mo", "12-month professional staff average salary")):
+                                          ("prof_avg_12mo", "prof_count_12mo", "12-month professional staff average salary"),
+                                          ("campus_admin_salary", "campus_admin_count", "chief campus administrator (college president in multi-college districts) salary")):
         for fy in sorted({fy for m, fy in values if m == measure}):
             avg, n = values[(measure, fy)], values.get((count_measure, fy), {})
             pairs = [(avg[d], n[d]) for d in avg if avg[d] is not None and n.get(d)]
@@ -212,6 +220,21 @@ def main() -> int:
             published[key] = v
     counts = {fy: vals for (m, fy), vals in values.items() if m == "ft_count_9mo"}
 
+    # College presidents, like for like. In a one-college district the district
+    # executive officer is the college president. In City Colleges of Chicago and
+    # Illinois Eastern, that post is the chancellor, and each college has its own
+    # president, reported by ICCB as "chief campus administrator" (an average).
+    multi = {d["id"] for d in districts if len(d["colleges"]) > 1}
+    for (m, fy) in [k for k in values if k[0] == "president_salary"]:
+        cp, cn = values[("college_president_salary", fy)], values[("college_president_count", fy)]
+        for d, v in values[(m, fy)].items():
+            if d in multi:
+                cp[d] = values.get(("campus_admin_salary", fy), {}).get(d)
+                cn[d] = values.get(("campus_admin_count", fy), {}).get(d)
+            else:
+                cp[d], cn[d] = v, values.get(("president_count", fy), {}).get(d)
+        provenance[("college_president_salary", fy)] = provenance[(m, fy)]
+
     fails, warns, passed = validate(values, published, counts, districts)
 
     cpi_areas, cpi_rows = cpi_fiscal_years()
@@ -234,6 +257,22 @@ def main() -> int:
         for d, c in values.get(("president_count", fy), {}).items():
             if c and c > 1:
                 flags["president_salary"][fy][d] = f"{c:.0f} people held this position during the year; ICCB reports their average."
+    for (m, fy) in [k for k in values if k[0] == "college_president_salary"]:
+        for d in multi:
+            n = values[("college_president_count", fy)].get(d)
+            name = next(x["name"] for x in districts if x["id"] == d)
+            flags["college_president_salary"][fy][d] = (
+                f"Average salary of {poss(name)} college presidents ({n:.0f} people held these posts during the year), which ICCB reports as "
+                "\"chief campus administrator.\" The district's chancellor is a separate post." if n else
+                f"Average salary of {poss(name)} college presidents; the chancellor is a separate post.")
+        for d, note in flags["president_salary"].get(fy, {}).items():
+            if d not in multi:
+                flags["college_president_salary"][fy][d] = note
+        for d in multi:
+            if d not in flags["president_salary"][fy]:
+                name = next(x["name"] for x in districts if x["id"] == d)
+                flags["president_salary"][fy][d] = (f"This is {poss(name)} chancellor, who oversees "
+                                                     f"{len(next(x['colleges'] for x in districts if x['id'] == d))} colleges, each with its own president.")
     for fy, n in counts.items():
         for d, c in n.items():
             if c is not None and c < 15:
@@ -266,6 +305,8 @@ def main() -> int:
     # Notes from ICCB footnotes and from manual review (data/reference/source-notes.csv).
     for r in read_csv(REF / "source-notes.csv"):
         flags[r["measure"]][int(r["fy"])][r["district"]] = r["note"]
+        if r["measure"] == "president_salary" and r["district"] not in multi:
+            flags["college_president_salary"][int(r["fy"])][r["district"]] = r["note"]
 
     # Site data
     metrics_out, values_out = [], {}

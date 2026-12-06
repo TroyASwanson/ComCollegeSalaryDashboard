@@ -10,13 +10,24 @@ CLASS = "Pay by job classification"
 
 METRICS = [
     {
-        "id": "president_salary", "family": CLASS,
-        "label": "President (chief executive) salary",
-        "title": "Annual salary of the district executive officer (president or chancellor)",
-        "short": "president's salary",
+        "id": "college_president_salary", "family": CLASS,
+        "label": "College president salary",
+        "title": "Annual salary of the college president",
+        "short": "college president's salary",
         "unit": "usd", "adjust": True, "source": SOURCE,
-        "definition": "Annual salary of the district's chief executive officer, usually the president (chancellor at City Colleges of Chicago), "
-                      "as reported to ICCB. Base salary only; deferred compensation, housing, car and other benefits are not included.",
+        "definition": "Salary of the person who heads a college. In one-college districts this is the president, who is also the district's chief executive "
+                      "(ICCB's \"district executive officer\"). City Colleges of Chicago and Illinois Eastern have a chancellor over several colleges, "
+                      "each with its own president; for them this is the average salary of those college presidents (ICCB's \"chief campus administrator\"), "
+                      "so each district is compared head-of-college to head-of-college. Base salary only.",
+    },
+    {
+        "id": "president_salary", "family": CLASS,
+        "label": "District chief executive salary (president or chancellor)",
+        "title": "Annual salary of the district's chief executive: the president, or the chancellor in multi-college districts",
+        "short": "district chief executive's salary",
+        "unit": "usd", "adjust": True, "source": SOURCE,
+        "definition": "Annual salary of the district's chief executive officer, as reported to ICCB: the president in one-college districts, "
+                      "the chancellor at City Colleges of Chicago and Illinois Eastern. Base salary only; deferred compensation, housing, car and other benefits are not included.",
     },
     {
         "id": "admin_avg", "family": CLASS,

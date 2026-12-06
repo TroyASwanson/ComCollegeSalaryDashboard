@@ -2,7 +2,7 @@
 
 Salary Reports: FY2016 to FY2026, 39 districts. CPI through FY2026.
 
-**PASSED**: 132 checks passed, 0 failed, 8 warnings, 0 extraction issues.
+**PASSED**: 143 checks passed, 0 failed, 8 warnings, 0 extraction issues.
 
 ## Warnings (shown as flags on the site)
 
@@ -61,6 +61,17 @@ Salary Reports: FY2016 to FY2026, 39 districts. CPI through FY2026.
 - FY2024 weighted 12-month professional staff average salary: 65,537.4 vs ICCB 65,537.0
 - FY2025 weighted 12-month professional staff average salary: 67,832.2 vs ICCB 67,832.0
 - FY2026 weighted 12-month professional staff average salary: 70,453.7 vs ICCB 70,454.0
+- FY2016 weighted chief campus administrator (college president in multi-college districts) salary: 167,290.0 vs ICCB 167,290.0
+- FY2017 weighted chief campus administrator (college president in multi-college districts) salary: 170,689.2 vs ICCB 170,689.0
+- FY2018 weighted chief campus administrator (college president in multi-college districts) salary: 155,626.2 vs ICCB 155,626.0
+- FY2019 weighted chief campus administrator (college president in multi-college districts) salary: 165,189.0 vs ICCB 165,189.0
+- FY2020 weighted chief campus administrator (college president in multi-college districts) salary: 169,624.5 vs ICCB 169,625.0
+- FY2021 weighted chief campus administrator (college president in multi-college districts) salary: 175,240.8 vs ICCB 175,241.0
+- FY2022 weighted chief campus administrator (college president in multi-college districts) salary: 177,013.9 vs ICCB 177,014.0
+- FY2023 weighted chief campus administrator (college president in multi-college districts) salary: 181,142.2 vs ICCB 181,142.0
+- FY2024 weighted chief campus administrator (college president in multi-college districts) salary: 198,867.3 vs ICCB 198,867.0
+- FY2025 weighted chief campus administrator (college president in multi-college districts) salary: 203,364.3 vs ICCB 203,364.0
+- FY2026 weighted chief campus administrator (college president in multi-college districts) salary: 200,045.2 vs ICCB 200,045.0
 - FY2016 pt_rate_ch average of reporting districts: 733.1 vs ICCB 733.0
 - FY2017 pt_rate_ch average of reporting districts: 743.2 vs ICCB 743.0
 - FY2018 pt_rate_ch average of reporting districts: 767.7 vs ICCB 768.0

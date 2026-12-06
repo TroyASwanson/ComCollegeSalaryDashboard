@@ -11,7 +11,8 @@ A free, public dashboard for comparing faculty pay at Illinois public community 
 
 | Measure | Source | Years |
 | --- | --- | --- |
-| President (district executive officer) salary | ICCB Salary Report, Table 16 | FY2016–FY2026 |
+| College president salary (head of college; for City Colleges and Illinois Eastern, the average of their college presidents) | ICCB Salary Report, Table 16 | FY2016–FY2026 |
+| District chief executive salary (president, or chancellor in multi-college districts) | ICCB Salary Report, Table 16 | FY2016–FY2026 |
 | Average salary of administrators; of 12-month professional staff | ICCB Salary Report, Tables 14 and 12 | FY2016–FY2026 |
 | Average total pay of support (classified) staff | ICCB Salary Report, Table 21 | FY2015–FY2025 |
 | Average and median 9-month base salary, full-time faculty | ICCB Salary Report, Table 2 | FY2016–FY2026 |
