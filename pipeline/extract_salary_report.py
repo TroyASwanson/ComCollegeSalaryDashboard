@@ -25,7 +25,7 @@ RAW = ROOT / "data" / "raw" / "iccb" / "salary-report"
 OUT = ROOT / "data" / "processed"
 
 MISSING = {"---", "--", "-", "N/A", "NA", "n/a"}
-ROW_RE = re.compile(r"^\s*(5\d\d)\s+([A-Z][A-Z0-9 .&'/-]*?[A-Z.])\s{2,}(.*\S)\s*$")
+ROW_RE = re.compile(r"^\s*(5\d\d)\s+([A-Z][A-Z0-9 .&'/-]*?[A-Z.])\*?\s{2,}(.*\S)\s*$")
 TOTAL_RE = re.compile(r"^\s*(TOTALS?/AVERAGES?|AVERAGES?|TOTALS?|STATE AVERAGE|STATEWIDE)\*?(?=\s|$)(.*)$", re.I)
 TOKEN_RE = re.compile(r"N/A|NA|---|--|-?\$?\s?\d[\d,]*(?:\.\d+)?|(?<![\d,])-(?![\d,$])")
 
@@ -52,6 +52,15 @@ SPECS = [
     Spec("raises",
          re.compile(r"FISCAL YEAR \d{4} AVERAGE SALARY INCREASES"),
          ["raise_admin_pct", "raise_pct", "raise_otherprof_pct", "raise_classified_pct"]),
+    Spec("admin",
+         re.compile(r"FISCAL YEAR \d{4} CONTRACTUAL BASE SALARIES FOR ADMINISTRATIVE STAFF"),
+         ["admin_count", "admin_low", "admin_p25", "admin_median", "admin_p75", "admin_high", "admin_avg"]),
+    Spec("otherprof_12mo",
+         re.compile(r"PROFESSIONAL STAFF.*\(12 MONTHS\)"),
+         ["prof_count_12mo", "prof_low_12mo", "prof_p25_12mo", "prof_median_12mo", "prof_p75_12mo", "prof_high_12mo", "prof_avg_12mo"]),
+    Spec("total_paid_staff",
+         re.compile(r"ADMINISTRATORS, OTHER PROFESSIONALS, AND CLASSIFIED STAFF"),
+         ["admin_total_paid", "prof_total_paid", "classified_total_paid"], fy_offset=-1),
     Spec("total_paid",
          re.compile(r"A COMPARISON OF FACULTY"),
          ["total_base", "total_paid", "extra_pay", "extra_pay_pct"], fy_offset=-1),
@@ -77,6 +86,63 @@ def table_number(lines: list[str], i: int) -> str:
         if m:
             return "Table " + m.group(1)
     return ""
+
+
+PRESIDENT_TITLE = re.compile(r"SALARIES OF ADMINISTRATORS AT ILLINOIS PUBLIC COMMUNITY COLLEGES DURING")
+
+
+LOOSE_ROW_RE = re.compile(r"^\s*(?:(5\d\d)\s+)?([A-Z][A-Z0-9 .&'/-]*?[A-Z.])\*?(?=\s|$)")
+
+
+def extract_president(pages: list[str], path: Path, fy: int, names: dict[str, str]) -> tuple[list[dict], list[str]]:
+    """Table 16 has blank cells, so read the District Executive Officer salary
+    by column position: the first figure left of the "Chief Campus
+    Administrator" heading."""
+    rows, issues, seen = [], [], set()
+    for pno, page in enumerate(pages, start=1):
+        if not PRESIDENT_TITLE.search(page) or "District Executive Officer" not in page:
+            continue
+        lines = page.splitlines()
+        head = next(ln for ln in lines if "District Executive Officer" in ln)
+        cutoff = head.find("Chief Campus Administrator")
+        if cutoff < 0:
+            issues.append(f"{path.name} p{pno}: Table 16 column headings not found")
+            continue
+        table = table_number(lines, next(i for i, ln in enumerate(lines) if PRESIDENT_TITLE.search(ln)))
+        if not table:
+            table = next((m.group(0) for m in [re.search(r"Table \d+", page)] if m), "")
+        for ln in lines:
+            total = re.match(r"^\s*AVERAGES?\b(.*)$", ln)
+            district, end = None, 0
+            m = None if total else LOOSE_ROW_RE.match(ln)
+            if m and m.group(1):
+                district, end = m.group(1), m.end()
+            elif m:
+                # Older reports print names without district numbers; match the
+                # longest name used with a number elsewhere in the same report.
+                body = ln.lstrip()
+                for name in sorted(names, key=len, reverse=True):
+                    if re.match(re.escape(name) + r"\*?(\s|$)", body):
+                        district, end = names[name], len(ln) - len(body) + len(name)
+                        break
+            if district and district not in seen:
+                seen.add(district)
+                vals = [v for v in tokens(ln[end:cutoff].lstrip("*")) if v is not None]
+                sal = vals[0] if vals and vals[0] >= 20000 else None
+                # "#" = people who held the post during the year; ICCB's
+                # statewide average counts each of them.
+                count = vals[1] if sal is not None and len(vals) > 1 and vals[1] < 20 else None
+                for measure, v in (("president_salary", sal), ("president_count", count)):
+                    rows.append(dict(fy=fy, district=district, measure=measure, value=v,
+                                     report=path.name, table=table, page=pno, kind="district"))
+            elif total:
+                vals = [v for v in tokens(ln[:cutoff]) if v is not None]
+                if vals:
+                    rows.append(dict(fy=fy, district="state", measure="president_salary", value=vals[0],
+                                     report=path.name, table=table, page=pno, kind="published_average"))
+    if len(seen) == 0:
+        issues.append(f"{path.name}: president salary table not found")
+    return rows, issues
 
 
 def report_fy(pages: list[str], path: Path) -> int:
@@ -131,7 +197,11 @@ def extract_report(path: Path) -> tuple[list[dict], list[str]]:
             break
         if not found:
             issues.append(f"{path.name}: table for {spec.key!r} not found")
-    return rows, issues
+    names = {m.group(2).strip(): m.group(1) for page in pages for ln in page.splitlines() if (m := ROW_RE.match(ln))}
+    prows, pissues = extract_president(pages, path, fy, names)
+    if len({r["district"] for r in prows if r["kind"] == "district"}) != 39:
+        pissues.append(f"{path.name}: president salary found for {len({r['district'] for r in prows if r['kind'] == 'district'})} of 39 districts")
+    return rows + prows, issues + pissues
 
 
 def main() -> int:

@@ -23,12 +23,58 @@
       document.getElementById("home-college").textContent = c.name;
       document.getElementById("home-group").textContent = "Compared with " + group.name + " · " + group.members.filter((x) => x.id !== college).length + " other districts";
       document.getElementById("home-open").href = "compare.html?college=" + encodeURIComponent(college);
+      renderClassifications(data, c, group);
       const cards = [];
       CARDS.filter((id) => data.metricById[id]).forEach((id) => cards.push(metricCard(data, data.metricById[id], c, group)));
       const real = realCard(data, c, group);
       if (real) cards.splice(2, 0, real);
       document.getElementById("home-cards").replaceChildren(...cards);
     }
+  }
+
+  // Job classifications, in the order bargaining teams asked for.
+  const CLASSES = [
+    ["president_salary", "President"],
+    ["admin_avg", "Administrators (average)"],
+    ["ft_avg_9mo", "Full-time faculty (average, 9-month)"],
+    ["prof_avg_12mo", "Professional staff (average, 12-month)"],
+    ["classified_total_paid", "Support staff (average total pay)"],
+  ];
+
+  function renderClassifications(data, c, group) {
+    document.getElementById("class-group").textContent = "Compared with " + group.name;
+    document.getElementById("class-col-mine").textContent = c.short_name;
+    const rows = CLASSES.filter(([id]) => data.metricById[id]).map(([id, label]) => {
+      const m = data.metricById[id];
+      const fy = latestYear(data, id);
+      const v = D.rawValue(data, id, fy, c.id);
+      const r = rankIn(data, m, fy, c.id, group, "actual");
+      const n = data.counts && data.counts[id] && data.counts[id][fy] ? data.counts[id][fy][c.id] : null;
+      const fac = D.rawValue(data, "ft_avg_9mo", fy, c.id);
+      const gap = v != null && r.med ? v / r.med - 1 : null;
+      const note = D.flag(data, id, fy, c.id);
+      const href = "compare.html?college=" + encodeURIComponent(c.id) + "&metric=" + id + "&fy=" + fy;
+      return el("tr", {},
+        el("th", { scope: "row", style: "background:none;color:inherit;font-weight:700;padding:9px 12px;min-width:230px" },
+          el("a", { href, text: label }),
+          el("div", { class: "flag", text: (m.tables[fy] || m.tables.default) })),
+        el("td", { text: "FY" + fy }),
+        el("td", { class: "num", style: "font-weight:700" }, v == null ? "not reported" : D.fmt(m, v, { exact: true }),
+          note ? el("div", { class: "flag", style: "white-space:normal;max-width:220px;margin-left:auto", text: note }) : null),
+        el("td", { class: "num", text: n != null ? Math.round(n).toLocaleString("en-US") : "–" }),
+        el("td", { class: "num", text: D.fmt(m, r.med, { exact: true }) }),
+        el("td", { class: "num", text: gap == null ? "n/a" : D.pct(gap, true) }),
+        el("td", { class: "num", text: v == null ? "–" : D.ordinal(r.rank) + " of " + r.n }),
+        el("td", { class: "num", text: id === "ft_avg_9mo" || v == null || !fac ? "–" : (v / fac).toFixed(1) + "×" }));
+    });
+    document.getElementById("class-rows").replaceChildren(...rows);
+    document.getElementById("class-caption").textContent =
+      "Actual dollars, latest year ICCB has published for each group. Select a classification to compare it across colleges and see other years.";
+    document.getElementById("class-notes").textContent =
+      "Source: ICCB Annual Salary Report, tables as listed. Averages are for full-time staff. “Times faculty average” divides each figure by this college's average 9-month faculty salary in the same year. " +
+      "Support staff pay is total pay actually paid, the only classified-staff pay ICCB publishes, and runs one year behind. " +
+      (c.colleges.length > 1 ? c.name + " reports to ICCB as one district (" + c.colleges.length + " colleges), so the president row is the district's chief executive (chancellor). " : "") +
+      "Rank 1 is the highest.";
   }
 
   function latestYear(data, metricId) {

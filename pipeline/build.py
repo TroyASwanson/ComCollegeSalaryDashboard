@@ -40,6 +40,7 @@ CPI_AREAS = {
     "national": ("CUUR0000SA0", "U.S. city average"),
 }
 REGION_NAMES = {"cook": "Cook County", "collar": "collar counties (DuPage, Kane, Lake, McHenry, Will)", "downstate": "downstate"}
+COUNT_MEASURES = {"ft_avg_9mo": "ft_count_9mo", "admin_avg": "admin_count", "prof_avg_12mo": "prof_count_12mo", "president_salary": "president_count"}
 DEFAULT_DISTRICT = "508"  # City Colleges of Chicago (CCCTU Local 1600)
 
 
@@ -149,6 +150,18 @@ def validate(values, published, counts, districts) -> tuple[list[str], list[str]
         calc = sum(a * c for a, c in pairs) / sum(c for _, c in pairs)
         pub = published.get(("ft_avg_9mo", fy))
         check(fails, passed, f"FY{fy} weighted average 9-month base salary", calc, pub, 2)
+    # Headcount-weighted averages for the other job classifications.
+    for measure, count_measure, label in (("president_salary", "president_count", "president (district executive officer) salary"),
+                                          ("admin_avg", "admin_count", "administrator average salary"),
+                                          ("prof_avg_12mo", "prof_count_12mo", "12-month professional staff average salary")):
+        for fy in sorted({fy for m, fy in values if m == measure}):
+            avg, n = values[(measure, fy)], values.get((count_measure, fy), {})
+            pairs = [(avg[d], n[d]) for d in avg if avg[d] is not None and n.get(d)]
+            if not pairs:
+                fails.append(f"FY{fy} {label}: no headcounts")
+                continue
+            calc = sum(a * c for a, c in pairs) / sum(c for _, c in pairs)
+            check(fails, passed, f"FY{fy} weighted {label}", calc, published.get((measure, fy)), 2)
     # Simple averages of rates and schedule points.
     for measure in ["pt_rate_ch", "overload_rate_ch", "summer_rate_ch", "sched_ma_min", "sched_ma_5yr", "sched_ma_max_5yr", "sched_doc_max"]:
         for fy in sorted({fy for m, fy in values if m == measure}):
@@ -213,6 +226,13 @@ def main() -> int:
                 flags[m][fy][d] = "No salary schedule reported to ICCB (N/A)."
             elif v is None:
                 flags[m][fy][d] = "Not reported to ICCB for this year."
+    for fy, vals in [(fy, v) for (m, fy), v in values.items() if m == "president_salary"]:
+        for d, v in vals.items():
+            if v is None:
+                flags["president_salary"][fy][d] = "No salary reported; the position may have been vacant or filled on an interim basis."
+        for d, c in values.get(("president_count", fy), {}).items():
+            if c and c > 1:
+                flags["president_salary"][fy][d] = f"{c:.0f} people held this position during the year; ICCB reports their average."
     for fy, n in counts.items():
         for d, c in n.items():
             if c is not None and c < 15:
@@ -258,6 +278,10 @@ def main() -> int:
         "metrics": metrics_out,
         "values": values_out,
         "flags": flags_out,
+        # Full-time headcounts behind each average, by metric, year and district.
+        "counts": {mid: {str(fy): {d: v for d, v in values[(cm, fy)].items() if v is not None}
+                         for (m, fy) in values if m == cm}
+                   for mid, cm in COUNT_MEASURES.items()},
         "cpi": {"base_fy": BASE_FY, "latest_fy": latest_fy, "note": cpi_note,
                 "areas": {a: {"series": v["series"], "label": v["label"], "fy": {str(k): x for k, x in v["fy"].items()}, "notes": {str(k): x for k, x in v["notes"].items()}}
                           for a, v in cpi_areas.items()}},
