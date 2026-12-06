@@ -40,6 +40,7 @@ METRICS = [
         "label": "Support (classified) staff: average total pay",
         "title": "Average total salary actually paid, full-time classified (support) staff",
         "short": "average support staff pay",
+        "caveat": {"from_fy": 2023, "text": "ICCB's total-pay figures drop statewide in FY2023 even though base salaries kept rising: average total pay fell from $113,717 to $107,760 for full-time faculty and from $47,169 to $44,933 for support staff, and faculty extra pay fell from 35.5% to 26.9% of base. ICCB gives no explanation, so changes from FY2022 to FY2023 or later may reflect a change in reporting rather than real pay cuts."},
         "unit": "usd", "adjust": True, "source": SOURCE,
         "definition": "Average total salary actually paid over the fiscal year to full-time classified staff, such as clerical, maintenance, "
                       "security and technical support staff. ICCB publishes no contractual base salary for this group, so this is total pay, "
@@ -109,6 +110,7 @@ METRICS = [
         "label": "Average total pay incl. overload",
         "title": "Average total salary actually paid to full-time faculty, including overload and extra assignments",
         "short": "average total pay for full-time faculty",
+        "caveat": {"from_fy": 2023, "text": "ICCB's total-pay figures drop statewide in FY2023 even though base salaries kept rising: average total pay fell from $113,717 to $107,760 for full-time faculty and from $47,169 to $44,933 for support staff, and faculty extra pay fell from 35.5% to 26.9% of base. ICCB gives no explanation, so changes from FY2022 to FY2023 or later may reflect a change in reporting rather than real pay cuts."},
         "unit": "usd", "adjust": True, "source": SOURCE,
         "definition": "Average total salary actually paid to full-time faculty (9 and 12 months) over the fiscal year, including all overloads and extra assignments. "
                       "ICCB publishes this one year later than base salaries.",
@@ -118,6 +120,7 @@ METRICS = [
         "label": "Extra pay as % of base",
         "title": "Overload and extra-assignment pay as a percentage of base salary, full-time faculty",
         "short": "extra pay as a share of base salary",
+        "caveat": {"from_fy": 2023, "text": "ICCB's total-pay figures drop statewide in FY2023 even though base salaries kept rising: average total pay fell from $113,717 to $107,760 for full-time faculty and from $47,169 to $44,933 for support staff, and faculty extra pay fell from 35.5% to 26.9% of base. ICCB gives no explanation, so changes from FY2022 to FY2023 or later may reflect a change in reporting rather than real pay cuts."},
         "unit": "pct", "adjust": False, "source": SOURCE,
         "definition": "Average total salary paid minus average contractual base salary, as a percentage of base salary.",
     },

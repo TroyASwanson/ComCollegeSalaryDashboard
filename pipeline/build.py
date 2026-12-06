@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -238,12 +239,33 @@ def main() -> int:
             if c is not None and c < 15:
                 for m in ("ft_avg_9mo", "ft_median_9mo"):
                     flags[m][fy][d] = f"Only {c:.0f} full-time 9-month faculty reported; treat this figure with caution."
+    # Schedule points out of order (a lower lane or step paying more than a higher one).
+    sched = ("sched_ma_min", "sched_ma_5yr", "sched_ma_max_5yr", "sched_doc_max")
+    for fy in {fy for m, fy in values if m == "sched_ma_min"}:
+        for d in values[("sched_ma_min", fy)]:
+            pts = [values.get((m, fy), {}).get(d) for m in sched]
+            if None not in pts and any(a > b for a, b in zip(pts, pts[1:])):
+                msg = ("As reported to ICCB, the schedule points are out of order (" +
+                       ", ".join(f"${v:,.0f}" for v in pts) + " from starting to top), so at least one is likely wrong.")
+                for m in sched:
+                    flags[m][fy][d] = msg
+    # Summer rates about double or more the overload rate usually mean a different unit was reported.
+    for fy in {fy for m, fy in values if m == "summer_rate_ch"}:
+        for d, sv in values[("summer_rate_ch", fy)].items():
+            ov = values.get(("overload_rate_ch", fy), {}).get(d)
+            if sv and ov and sv > 1.9 * ov:
+                flags["summer_rate_ch"][fy][d] = (f"Reported summer rate (${sv:,.0f}) is {sv / ov:.1f} times the academic-year overload rate "
+                                                  f"(${ov:,.0f}), which suggests a different unit (for example per course). Compare with care.")
     for fy in {fy for m, fy in values if m == "total_paid"}:
         for d, tv in values[("total_paid", fy)].items():
             bv = values[("total_base", fy)].get(d)
             if tv is not None and bv is not None and tv < bv:
                 for m in ("total_paid", "extra_pay_pct"):
                     flags[m][fy][d] = "Total pay reported below base salary, which suggests a reporting problem at this college."
+
+    # Notes from ICCB footnotes and from manual review (data/reference/source-notes.csv).
+    for r in read_csv(REF / "source-notes.csv"):
+        flags[r["measure"]][int(r["fy"])][r["district"]] = r["note"]
 
     # Site data
     metrics_out, values_out = [], {}
@@ -252,7 +274,10 @@ def main() -> int:
         years = sorted(fy for (mm, fy) in values if mm == key)
         tables = {fy: provenance[(key, fy)]["table"] for fy in years}
         common = max(set(tables.values()), key=list(tables.values()).count) if tables else ""
+        # Fiscal year of the Salary Report each year's data comes from (total pay is published a year late).
+        reports = {str(fy): 2000 + int(re.search(r"(\d\d)\.pdf$", provenance[(key, fy)]["report"]).group(1)) for fy in years}
         metrics_out.append({**m, "tables": {"default": common, **{str(fy): t for fy, t in tables.items() if t != common}},
+                            "reports": reports,
                             "published": {str(fy): published[(key, fy)] for fy in years if (key, fy) in published}})
         values_out[m["id"]] = {str(fy): {d: v for d, v in values[(key, fy)].items() if v is not None} for fy in years}
     flags_out = {m["id"]: {str(fy): f for fy, f in flags[MEASURE_TABLE_KEYS[m["id"]]].items()} for m in METRICS

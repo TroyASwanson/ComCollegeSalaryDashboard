@@ -191,7 +191,7 @@ def fetch_cpi(manifest, force: bool) -> None:
     """BLS public API v2 without a key allows 10 years per request."""
     print("BLS CPI-U")
     this_year = dt.date.today().year
-    spans = [(2015, 2024), (2025, this_year)]
+    spans = [(2014, 2023), (2024, this_year)]  # from 2014 so FY2015 (Jul 2014-Jun 2015) can be adjusted
     out: dict[str, list] = {s: [] for s in CPI_SERIES}
     for start, end in spans:
         body = {"seriesid": list(CPI_SERIES), "startyear": str(start), "endyear": str(end)}
