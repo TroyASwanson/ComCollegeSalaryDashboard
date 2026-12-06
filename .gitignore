@@ -1,0 +1,7 @@
+_site/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Never commit per-employee (named) salary files.
+data/raw/iccb/portal/

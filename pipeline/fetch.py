@@ -22,6 +22,7 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import re
 import sys
@@ -208,9 +209,11 @@ def fetch_cpi(manifest, force: bool) -> None:
                 continue
             rows.append((sid, int(d["year"]), int(d["period"][1:]), d["value"]))
     rows.sort()
-    text = "series_id,area,year,month,value\n" + "".join(
-        f"{sid},{CPI_SERIES[sid]},{y},{m},{v}\n" for sid, y, m, v in rows
-    )
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["series_id", "area", "year", "month", "value"])
+    w.writerows((sid, CPI_SERIES[sid], y, m, v) for sid, y, m, v in rows)
+    text = buf.getvalue()
     store(manifest, "bls/cpi-u-monthly.csv", "BLS CPI-U, all items, not seasonally adjusted (public API v2)",
           "https://api.bls.gov/publicAPI/v2/timeseries/data/", text.encode())
 

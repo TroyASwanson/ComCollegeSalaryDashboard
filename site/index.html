@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community College Salary Dashboard</title>
+<meta name="description" content="Free public benchmarking of faculty pay at all 48 Illinois community colleges, from ICCB and BLS public data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="brand/seal.png">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span class="small muted" style="font-weight:700">Showing</span>
+      <h1 class="page-title" id="home-college">Pick your college</h1>
+      <span class="muted" id="home-group"></span>
+    </div>
+    <div class="field noprint">
+      <label for="home-select">Your college</label>
+      <select id="home-select"></select>
+    </div>
+  </section>
+
+  <section class="grid-cards" id="home-cards" aria-label="Summary"></section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2 style="font-size:20px">Start here</h2>
+      <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px">
+        <li>Pick your college. The site remembers it in this browser.</li>
+        <li>Pick who to compare with: the ICCB peer group, a regional group, or <a href="groups.html">your own custom group</a>.</li>
+        <li>Open a comparison and print the one-page sheet for your next session.</li>
+      </ol>
+      <a class="btn primary" id="home-open" href="compare.html" style="align-self:flex-start">Open Compare</a>
+    </div>
+    <div class="card">
+      <h2 style="font-size:20px">About this dashboard</h2>
+      <p style="margin:0">A free, public tool for comparing faculty pay at all 48 Illinois public community colleges, built from Illinois Community College Board (ICCB) salary reports and U.S. Bureau of Labor Statistics inflation data. Every figure links to its source table and year.</p>
+      <p style="margin:0">Anyone can use it, copy it or build on it. The code is MIT-licensed and the compiled data is CC BY 4.0. <a href="sources.html">Sources and methods</a></p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -33,7 +33,7 @@
       const c = data.collegeById[state.college];
       const opts = [
         el("optgroup", { label: "ICCB peer groups" },
-          el("option", { value: "peer", text: "This college's ICCB peer group (" + c.peer_group + ")" }),
+          el("option", { value: "peer", text: "Its ICCB peer group (" + c.peer_group + ")" }),
           data.groups.filter((g) => g.kind === "iccb").map((g) => el("option", { value: g.id, text: g.name }))),
         el("optgroup", { label: "Regional groups" },
           data.groups.filter((g) => g.kind === "regional").map((g) => el("option", { value: g.id, text: g.name }))),
@@ -166,7 +166,7 @@
         (Math.abs(gap) < 1e-9 ? "equal to" : diff + (gap < 0 ? " below" : " above")) + " the group median.";
       const parts = [];
       if (m.adjust && me.realChg != null && state.fy !== data.cpi.base_fy) {
-        parts.push("After inflation, " + me.c.short_name + "'s " + m.short + " has " + (me.realChg < 0 ? "fallen " : "risen ") +
+        parts.push("After inflation, " + me.c.short_name + (/s$/.test(me.c.short_name) ? "' " : "'s ") + m.short + " has " + (me.realChg < 0 ? "fallen " : "risen ") +
           D.pct(Math.abs(me.realChg)) + " since FY" + data.cpi.base_fy + ", while the actual amount " +
           (me.nominalChg < 0 ? "fell " : "rose ") + D.pct(Math.abs(me.nominalChg)) + ".");
       }
@@ -198,12 +198,12 @@
     const { m } = r;
     const base = data.cpi.base_fy;
     const cap = document.getElementById("table-caption");
-    cap.textContent = m.title + ", FY" + state.fy + ", " + r.group.name + ". " +
+    cap.textContent = m.title + (m.unit === "usd_per_ch" ? " (dollars per credit hour)" : "") + ", FY" + state.fy + ", " + r.group.name + ". " +
       (m.adjust ? "Adjusted values use each college's regional CPI-U (" + "fiscal-year average)." : "");
     const head = ["Rank", "College", "ICCB peer group",
-      "FY" + base + (m.adjust ? " (actual $)" : ""),
-      "FY" + state.fy + (m.adjust ? " (actual $)" : "")];
-    if (m.adjust) head.push("FY" + state.fy + " in FY" + base + " $", "Actual change since FY" + base, "Change after inflation");
+      "FY" + base + (m.adjust ? " actual" : ""),
+      "FY" + state.fy + (m.adjust ? " actual" : "")];
+    if (m.adjust) head.push("FY" + state.fy + " in FY" + base + " $", "Actual change since FY" + base, "Real change since FY" + base);
     else head.push("Change since FY" + base + " (points)");
     document.getElementById("thead").replaceChildren(el("tr", {}, head.map((t, i) => el("th", { scope: "col", class: i >= 3 ? "num" : null, text: t }))));
     const tbody = document.getElementById("tbody");
@@ -211,15 +211,15 @@
       const baseActual = D.rawValue(data, m.id, base, row.id);
       const cells = [
         el("td", { class: "num", text: row.rank || "–" }),
-        el("td", {}, row.c.name, row.mine ? el("span", { class: "sr-only", text: " (selected college)" }) : null,
+        el("td", { class: "college" }, row.c.name, row.mine ? el("span", { class: "sr-only", text: " (selected college)" }) : null,
           row.flag ? el("div", { class: "flag", text: row.flag }) : null,
           row.why ? el("div", { class: "flag", text: "Why: " + row.why }) : null),
         el("td", { text: row.c.peer_group }),
-        el("td", { class: "num", text: D.fmt(m, baseActual, { exact: true }) }),
-        el("td", { class: "num", text: D.fmt(m, row.actual, { exact: true }) }),
+        el("td", { class: "num", text: D.fmt(m, baseActual, { exact: true, noUnit: true }) }),
+        el("td", { class: "num", text: D.fmt(m, row.actual, { exact: true, noUnit: true }) }),
       ];
       if (m.adjust) {
-        cells.push(el("td", { class: "num", text: D.fmt(m, row.adjusted, { exact: true }) }));
+        cells.push(el("td", { class: "num", text: D.fmt(m, row.adjusted, { exact: true, noUnit: true }) }));
         cells.push(el("td", { class: "num" + (row.nominalChg < 0 ? " neg" : ""), text: D.pct(row.nominalChg, true) }));
         cells.push(el("td", { class: "num" + (row.realChg < 0 ? " neg" : ""), text: D.pct(row.realChg, true) }));
       } else {

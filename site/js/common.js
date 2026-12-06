@@ -204,12 +204,20 @@
       }
       groupId = "peer";
     }
+    let note = "";
     if (groupId === "peer") {
       const c = data.collegeById[collegeId];
       groupId = c ? "iccb-" + c.peer_group : "state";
+      const pg = data.groupById[groupId];
+      // At the district level a peer group can hold only the selected district
+      // (City Colleges of Chicago is all of peer group VI). Fall back to Chicago metro.
+      if (pg && !pg.members.some((id) => id !== collegeId)) {
+        note = "ICCB peer group " + c.peer_group + " holds only " + c.name + " in ICCB's district-level salary tables, so this view uses the Chicago metro group instead. ";
+        groupId = "metro";
+      }
     }
     const g = data.groupById[groupId] || data.groupById.state;
-    return { id: g.id, kind: g.kind, name: g.name, why: g.why, members: g.members.map((id) => ({ id, why: "" })) };
+    return { id: g.id, kind: g.kind, name: g.name, why: note + g.why, members: g.members.map((id) => ({ id, why: "" })) };
   }
 
   // ---------- Saved state ----------

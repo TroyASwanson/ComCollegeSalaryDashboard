@@ -100,7 +100,7 @@ main {
 .badge.gray { color: var(--muted); background: var(--bg); }
 
 /* Filters */
-.filters { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-end; padding: 18px; }
+.card.filters, .filters { display: flex; flex-direction: row; flex-wrap: wrap; gap: 16px 20px; align-items: flex-end; padding: 18px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field label, .field .label { font-size: 14px; font-weight: 700; }
 select, input[type="text"], input[type="search"] {
@@ -168,6 +168,7 @@ table.data { width: 100%; border-collapse: collapse; font-size: 15px; min-width:
 table.data th {
   background: var(--ink); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700; vertical-align: bottom;
 }
+table.data td.college { min-width: 190px; }
 table.data td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.data .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.data tr.mine td { background: var(--red-light); font-weight: 700; }
@@ -183,7 +184,7 @@ table.data caption { text-align: left; font-size: 14px; color: var(--muted); pad
 /* Groups builder */
 .college-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .college-list li {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) 120px minmax(0, 1.3fr); gap: 12px; align-items: center;
   border-bottom: 1px solid var(--border); padding: 6px 0;
 }
 .college-list label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
@@ -218,7 +219,7 @@ table.data caption { text-align: left; font-size: 14px; color: var(--muted); pad
   .bar-row { grid-template-columns: minmax(96px, 38%) minmax(0, 1fr) 84px; gap: 8px; }
   .bar-row .name, .bar-row .value { font-size: 14px; }
   .actions { margin-left: 0; }
-  .college-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .college-list li { grid-template-columns: minmax(0, 1fr) auto; }
   .college-list li input[type="text"] { grid-column: 1 / -1; }
 }
 
@@ -227,7 +228,8 @@ table.data caption { text-align: left; font-size: 14px; color: var(--muted); pad
   @page { size: letter; margin: 0.5in; }
   body { background: #fff; font-size: 11pt; display: block; }
   .noprint, .site-nav, .skip-link { display: none !important; }
-  .print-only { display: block; }
+  .print-only { display: block; overflow-wrap: anywhere; font-size: 8pt; }
+  .swatch.mine { background: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .notice { background: #fff; color: #000; border: 1px solid #000; padding: 4px 8px; font-size: 9pt; }
   .site-header { border-bottom: 2px solid #000; }
   .site-header .inner { padding: 8px 0; }

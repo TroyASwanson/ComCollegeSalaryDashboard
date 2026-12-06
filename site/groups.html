@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a comparison group · Community College Salary Dashboard</title>
+<meta name="description" content="Build, save and share a custom comparison group of Illinois community colleges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="brand/seal.png">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="card">
+    <h1 class="page-title">Build a comparison group</h1>
+    <p style="margin:0" class="prose">Pick the colleges you want to compare against, usually 6 to 10, and write one line on why each one belongs, such as "adjacent district" or "similar enrollment and tax base". The reasons print with every comparison, which answers the charge of cherry-picking before it is made.</p>
+    <p style="margin:0" class="small muted">There are no accounts. Your groups are saved in this browser, and the link to a comparison carries the group, its colleges and reasons, so sending the link shares it. Saving again under the same name keeps the earlier version.</p>
+  </section>
+
+  <section class="card" aria-labelledby="saved-title">
+    <h2 id="saved-title" style="font-size:20px">Your saved groups</h2>
+    <div id="saved-list"></div>
+  </section>
+
+  <section class="card" aria-labelledby="build-title">
+    <h2 id="build-title" style="font-size:20px">New or edited group</h2>
+    <div class="filters" style="padding:0">
+      <div class="field" style="flex:1 1 280px">
+        <label for="g-name">Group name</label>
+        <input type="text" id="g-name" maxlength="120" placeholder="For example: Local 1600 Chicago metro large colleges">
+      </div>
+      <div class="field">
+        <label for="g-filter-peer">Show ICCB peer group</label>
+        <select id="g-filter-peer"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="g-filter-region">Show region</label>
+        <select id="g-filter-region"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="g-search">Search</label>
+        <input type="search" id="g-search" placeholder="College name">
+      </div>
+    </div>
+    <p class="small muted" id="g-count" role="status" aria-live="polite" style="margin:0"></p>
+    <ul class="college-list" id="g-list"></ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <button type="button" class="btn primary" id="g-save">Save group</button>
+      <button type="button" class="btn" id="g-open">Save and open in Compare</button>
+      <button type="button" class="btn" id="g-clear">Clear</button>
+      <span class="status" id="g-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/groups.js"></script>
+</body>
+</html>
