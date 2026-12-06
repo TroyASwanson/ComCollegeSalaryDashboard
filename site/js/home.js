@@ -9,7 +9,7 @@
   const GROUPS = [
     { id: "college_president_salary", label: "President", raise: null },
     { id: "admin_avg", label: "Administrators (average)", raise: "raise_admin_pct" },
-    { id: "ft_avg_9mo", label: "Full-time faculty (average, 9-month)", raise: "raise_pct" },
+    { id: "total_paid", label: "Full-time faculty (average total pay)", raise: "raise_pct", faculty: true },
     { id: "prof_avg_12mo", label: "Professional staff (average, 12-month)", raise: "raise_otherprof_pct" },
     { id: "classified_total_paid", label: "Support staff (average total pay)", raise: "raise_classified_pct" },
   ];
@@ -19,30 +19,36 @@
     const sel = document.getElementById("home-select");
     sel.replaceChildren(...data.colleges.map((c) => el("option", { value: c.id, text: c.name })));
     let college = D.myCollege(data) || data.default_college;
+    // Faculty pay defaults to total pay actually paid; "9-month base" switches to contractual base salary.
+    let faculty = D.params().get("faculty") === "base" ? "base" : "total";
+    const facBtns = Array.from(document.querySelectorAll("[data-faculty]"));
+    facBtns.forEach((b) => b.addEventListener("click", () => { faculty = b.dataset.faculty; render(); }));
     sel.value = college;
     sel.addEventListener("change", () => { college = sel.value; D.rememberCollege(college); render(); });
     render();
 
     function render() {
-      D.setParams({ college });
+      D.setParams({ college, faculty: faculty === "base" ? "base" : null });
+      facBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.faculty === faculty)));
       const c = data.collegeById[college];
       const group = D.resolveGroup(data, "peer", college);
       document.getElementById("home-college").textContent = c.name;
       document.getElementById("home-group").textContent = "Compared with " + group.name + " · " + group.members.filter((x) => x.id !== college).length + " other districts";
       document.getElementById("home-open").href = "compare.html?college=" + encodeURIComponent(college);
-      const groups = groupsFor(data, c);
-      renderTable(data, c, group, groups);
+      const groups = groupsFor(data, c, faculty);
+      renderTable(data, c, group, groups, faculty);
       document.getElementById("home-cards").replaceChildren(...groups.map((g) => realCard(data, c, group, g)).filter(Boolean));
     }
   }
 
   // Multi-college districts (City Colleges, Illinois Eastern) also have a chancellor over the
   // college presidents; show that post on its own row, first.
-  function groupsFor(data, c) {
-    let gs = GROUPS;
+  function groupsFor(data, c, faculty) {
+    let gs = GROUPS.map((g) => g.faculty && faculty === "base"
+      ? Object.assign({}, g, { id: "ft_avg_9mo", label: "Full-time faculty (average base salary, 9-month)" }) : g);
     if (c.colleges.length > 1) {
       gs = [{ id: "president_salary", label: "Chancellor (district chief executive)", raise: null }].concat(
-        GROUPS.map((g) => g.id === "college_president_salary" ? Object.assign({}, g, { label: "College presidents (average)" }) : g));
+        gs.map((g) => g.id === "college_president_salary" ? Object.assign({}, g, { label: "College presidents (average)" }) : g));
     }
     return gs.filter((g) => data.metricById[g.id]);
   }
@@ -71,7 +77,7 @@
     return now != null && then ? now / then - 1 : null;
   }
 
-  function renderTable(data, c, group, groups) {
+  function renderTable(data, c, group, groups, faculty) {
     const base = data.cpi.base_fy;
     document.getElementById("class-group").textContent = "Compared with " + group.name;
     document.getElementById("class-col-mine").textContent = c.short_name;
@@ -86,6 +92,13 @@
       const note = D.flag(data, g.id, fy, c.id);
       const href = "compare.html?college=" + encodeURIComponent(c.id) + "&metric=" + g.id + "&fy=" + fy;
       const real = realChange(data, g.id, fy, c.id);
+      // Faculty: show the other faculty figure underneath, so total pay and base salary sit side by side.
+      let alt = null;
+      const pm = g.faculty && m.pair && data.metricById[m.pair.id];
+      if (pm) {
+        const pfy = latestYear(data, pm.id), pv = D.rawValue(data, pm.id, pfy, c.id);
+        if (pv != null) alt = el("div", { class: "flag", text: m.pair.other_label + ": " + D.fmt(pm, pv, { exact: true }) + " (FY" + pfy + ")" });
+      }
 
       let raiseCell = el("td", { class: "num muted", text: "not reported" });
       const rm = g.raise && data.metricById[g.raise];
@@ -104,7 +117,7 @@
           el("a", { href, text: g.label }),
           el("div", { class: "flag", text: D.citation(m, fy).replace(/^ICCB /, "") })),
         el("td", { class: "num", style: "font-weight:700" }, v == null ? "not reported" : D.fmt(m, v, { exact: true }),
-          note ? el("div", { class: "flag", style: "white-space:normal;max-width:220px;margin-left:auto", text: note }) : null),
+          alt, note ? el("div", { class: "flag", style: "white-space:normal;max-width:220px;margin-left:auto", text: note }) : null),
         el("td", { class: "num", text: n != null ? Math.round(n).toLocaleString("en-US") : "–" }),
         el("td", { class: "num", text: D.fmt(m, r.med, { exact: true }) }),
         el("td", { class: "num", text: gap == null ? "n/a" : D.pct(gap, true) }),
@@ -117,10 +130,13 @@
       "Actual dollars, latest year ICCB has published for each group (shown under each group). Select a group to compare it across colleges and see other years.";
     document.getElementById("class-notes").textContent =
       "Source: ICCB Annual Salary Report, tables as listed. Averages are for full-time staff. " +
+      "Faculty pay is shown as " + (faculty === "base"
+        ? "average 9-month contractual base salary; switch to Total pay to include overload and extra assignments. "
+        : "average total pay actually paid to full-time faculty, including overload and extra assignments, which runs one year behind; switch to 9-month base for contractual base salary. ") +
       "Latest raise is ICCB's mean percentage salary increase for that group; ICCB does not report one for presidents. " +
       "Real change since FY" + base + " compares the latest year with FY" + base + " after adjusting for regional inflation (BLS CPI-U). " +
       "Support staff pay is total pay actually paid, the only classified-staff pay ICCB publishes, and runs one year behind; " +
-      "ICCB's total-pay figures dropped statewide in FY2023 with no explanation, so compare them with earlier years with care. " +
+      "ICCB's total-pay figures (faculty and support staff) dropped statewide in FY2023 with no explanation, so compare them with earlier years with care. " +
       (c.colleges.length > 1 ? c.name + " has a chancellor over " + c.colleges.length + " colleges, each with its own president. " +
         "The college presidents' average is compared with other colleges' presidents, head of college to head of college; the chancellor is compared with other districts' chief executives, who in one-college districts are the presidents. " : "") +
       "Rank 1 is the highest.";

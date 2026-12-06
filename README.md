@@ -27,8 +27,8 @@ ICCB reports salaries by district, so City Colleges of Chicago (7 colleges) and 
 
 ### Pages
 
-- **Home:** pick your college; pay by job classification (president, administrators, faculty, professional staff, support staff) with rank in its comparison group, latest raise and change since FY2019 after inflation, then one inflation card per group.
-- **Compare:** one measure, one year, a ranked bar chart and data table against a comparison group, with a plain-language headline, print-ready one-page sheet, CSV download and a shareable link.
+- **Home:** pick your college; pay by job classification (president, administrators, faculty, professional staff, support staff) with rank in its comparison group, latest raise and change since FY2019 after inflation, then one inflation card per group. Faculty pay defaults to average total pay (including overload), with a switch to 9-month base salary.
+- **Compare:** one measure (faculty total pay and 9-month base salary have a one-click switch), one year, a ranked bar chart and data table against a comparison group, with a plain-language headline, print-ready one-page sheet, CSV download and a shareable link.
 - **Groups:** build a custom comparison group with a one-line reason for each college. Groups are saved in your browser and carried in the page link, so sending the link shares the group.
 - **Sources and methods:** every source file with its download date, the inflation method, the comparison group rules, and definitions.
 

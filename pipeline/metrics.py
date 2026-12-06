@@ -61,7 +61,8 @@ METRICS = [
     },
     {
         "id": "ft_avg_9mo", "family": CLASS,
-        "label": "Faculty: average salary (9-month)",
+        "label": "Faculty: average base salary (9-month)",
+        "pair": {"id": "total_paid", "toggle": "Faculty pay", "label": "9-month base", "other_label": "Total pay"},
         "title": "Average contractual base salary, full-time faculty, 9-month contracts",
         "short": "average full-time faculty base salary",
         "unit": "usd", "adjust": True, "source": SOURCE,
@@ -70,7 +71,7 @@ METRICS = [
     },
     {
         "id": "ft_median_9mo", "family": FACULTY,
-        "label": "Faculty: median salary (9-month)",
+        "label": "Faculty: median base salary (9-month)",
         "title": "Median contractual base salary, full-time faculty, 9-month contracts",
         "short": "median full-time faculty base salary",
         "unit": "usd", "adjust": True, "source": SOURCE,
@@ -119,8 +120,9 @@ METRICS = [
                       "Includes step and lane movement as well as across-the-board raises.",
     },
     {
-        "id": "total_paid", "family": FACULTY,
-        "label": "Average total pay incl. overload",
+        "id": "total_paid", "family": CLASS,
+        "label": "Faculty: average total pay (incl. overload)",
+        "pair": {"id": "ft_avg_9mo", "toggle": "Faculty pay", "label": "Total pay", "other_label": "9-month base"},
         "title": "Average total salary actually paid to full-time faculty, including overload and extra assignments",
         "short": "average total pay for full-time faculty",
         "caveat": {"from_fy": 2023, "text": "ICCB's total-pay figures drop statewide in FY2023 even though base salaries kept rising: average total pay fell from $113,717 to $107,760 for full-time faculty and from $47,169 to $44,933 for support staff, and faculty extra pay fell from 35.5% to 26.9% of base. ICCB gives no explanation, so changes from FY2022 to FY2023 or later may reflect a change in reporting rather than real pay cuts."},
@@ -130,7 +132,7 @@ METRICS = [
     },
     {
         "id": "extra_pay_pct", "family": FACULTY,
-        "label": "Extra pay as % of base",
+        "label": "Faculty: extra pay as % of base",
         "title": "Overload and extra-assignment pay as a percentage of base salary, full-time faculty",
         "short": "extra pay as a share of base salary",
         "caveat": {"from_fy": 2023, "text": "ICCB's total-pay figures drop statewide in FY2023 even though base salaries kept rising: average total pay fell from $113,717 to $107,760 for full-time faculty and from $47,169 to $44,933 for support staff, and faculty extra pay fell from 35.5% to 26.9% of base. ICCB gives no explanation, so changes from FY2022 to FY2023 or later may reflect a change in reporting rather than real pay cuts."},
@@ -179,7 +181,7 @@ METRICS += [
 
 # Display order: the five employee groups first, then raises, then faculty detail.
 _FAMILY_ORDER = [CLASS, RAISES, FACULTY]
-_CLASS_ORDER = ["college_president_salary", "president_salary", "admin_avg", "ft_avg_9mo", "prof_avg_12mo", "classified_total_paid",
+_CLASS_ORDER = ["college_president_salary", "president_salary", "admin_avg", "total_paid", "ft_avg_9mo", "prof_avg_12mo", "classified_total_paid",
                 "raise_admin_pct", "raise_pct", "raise_otherprof_pct", "raise_classified_pct"]
 METRICS.sort(key=lambda m: (_FAMILY_ORDER.index(m["family"]),
                             _CLASS_ORDER.index(m["id"]) if m["id"] in _CLASS_ORDER else 99))
