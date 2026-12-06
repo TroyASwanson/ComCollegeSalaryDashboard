@@ -134,6 +134,20 @@
     const f = cpiFactor(data, c.cpi_area, fy, mode);
     return f == null ? null : v * f;
   }
+  // "ICCB FY2025 Annual Salary Report, Table 20 (FY2024 data)": total pay is published a year late,
+  // so name the report as well as the data year.
+  function citation(m, fy) {
+    const t = m.tables && (m.tables[fy] || m.tables.default);
+    const r = m.reports && m.reports[fy];
+    const src = r ? "ICCB FY" + r + " Annual Salary Report" : m.source;
+    return src + (t ? ", " + t : "") + (r && Number(r) !== Number(fy) ? " (FY" + fy + " data)" : "");
+  }
+  // Metric-level caveat that applies to this year, or to a change measured across its start year.
+  function caveat(m, fy, sinceFy) {
+    const c = m.caveat;
+    if (!c) return null;
+    return fy >= c.from_fy || (sinceFy != null && sinceFy >= c.from_fy) ? c.text : null;
+  }
   function years(data, metricId) {
     return Object.keys(data.values[metricId] || {}).map(Number).sort((a, b) => a - b);
   }
@@ -262,7 +276,7 @@
   }
 
   window.Dash = {
-    loadData, renderChrome, el, fmt, pct, ordinal, median, mean, rawValue, value, flag, cpiFactor, years, dollarLabel,
+    loadData, renderChrome, el, fmt, pct, ordinal, median, mean, rawValue, value, flag, cpiFactor, years, dollarLabel, citation, caveat,
     encodeGroup, decodeGroup, savedGroups, saveGroup, deleteGroup, resolveGroup, params, setParams,
     myCollege, rememberCollege, csvDownload, showError,
   };

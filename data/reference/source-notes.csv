@@ -1,0 +1,13 @@
+measure,fy,district,note,source
+president_salary,2016,527,"ICCB note: Morton's chief academic officer was serving as interim president, so no president salary was reported.","ICCB FY2016 Salary Report, Table 16 footnote"
+president_salary,2017,527,"ICCB note: Morton's chief academic officer was serving as interim president when the data were submitted; this is that person's salary.","ICCB FY2017 Salary Report, Table 16 footnote"
+president_salary,2025,502,"ICCB note: DuPage had an interim president paid through a contract with a third party ($332,000), so no president salary was reported.","ICCB FY2025 Salary Report, Table 16 footnote"
+president_salary,2026,539,"ICCB note: John Wood's chief financial officer was also acting as interim president, so no president salary was reported.","ICCB FY2026 Salary Report, Table 16 footnote"
+sched_doc_max,2016,522,"Likely reporting error at ICCB: the top of schedule ($53,779) is far below the highest actual faculty salary ($126,079) and the FY2017 figure ($97,792).",Audit 2026-12-06
+sched_doc_max,2025,518,"Likely reporting error at ICCB: the top of schedule ($64,300) fell from $111,870 in FY2024 and is below the highest actual faculty salary ($97,600).",Audit 2026-12-06
+sched_doc_max,2026,510,"Likely reporting error at ICCB: the top of schedule ($170,704) is double the FY2025 figure ($84,275) and above the highest actual faculty salary ($133,577).",Audit 2026-12-06
+pt_rate_ch,2022,511,"ICCB shows the same rate ($391) every year since FY2021, down from $605 in FY2020; it may not have been updated.",Audit 2026-12-06
+pt_rate_ch,2023,511,"ICCB shows the same rate ($391) every year since FY2021, down from $605 in FY2020; it may not have been updated.",Audit 2026-12-06
+pt_rate_ch,2024,511,"ICCB shows the same rate ($391) every year since FY2021, down from $605 in FY2020; it may not have been updated.",Audit 2026-12-06
+pt_rate_ch,2025,511,"ICCB shows the same rate ($391) every year since FY2021, down from $605 in FY2020; it may not have been updated.",Audit 2026-12-06
+pt_rate_ch,2026,511,"ICCB shows the same rate ($391) every year since FY2021, down from $605 in FY2020; it may not have been updated.",Audit 2026-12-06

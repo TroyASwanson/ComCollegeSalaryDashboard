@@ -153,8 +153,14 @@
     const h = document.getElementById("headline");
     const sub = document.getElementById("subline");
     if (me.shown == null) {
-      h.textContent = me.c.name + " has no reported " + m.short + " for FY" + state.fy + ".";
-      sub.textContent = me.flag || "ICCB did not publish a value for this college in this year. Try another year.";
+      if (me.actual != null) {
+        // Reported, but there is no CPI for this year, so it cannot be shown in adjusted dollars.
+        h.textContent = me.c.name + ": " + D.fmt(m, me.actual) + " in actual dollars.";
+        sub.textContent = "Inflation data for FY" + state.fy + " is not available, so this year can only be shown in actual dollars.";
+      } else {
+        h.textContent = me.c.name + " has no reported " + m.short + " for FY" + state.fy + ".";
+        sub.textContent = me.flag || "ICCB did not publish a value for this college in this year. Try another year.";
+      }
     } else if (r.groupMedian == null) {
       h.textContent = me.c.name + ": " + D.fmt(m, me.shown) + ".";
       sub.textContent = "No comparison colleges reported this measure for FY" + state.fy + ".";
@@ -171,6 +177,9 @@
           (me.nominalChg < 0 ? "fell " : "rose ") + D.pct(Math.abs(me.nominalChg)) + ".");
       }
       parts.push("Group median " + D.fmt(m, r.groupMedian) + "; statewide median " + D.fmt(m, r.stateMedian) + " (" + r.stateCount + " colleges).");
+      if (me.flag) parts.push("Note: " + me.flag);
+      const cav = D.caveat(m, state.fy);
+      if (cav) parts.push("Caution: " + cav);
       sub.textContent = parts.join(" ");
     }
 
@@ -245,14 +254,16 @@
     list.replaceChildren(...group.members.map((x) => el("li", {}, data.collegeById[x.id].name, x.why ? " — " + x.why : "")));
 
     const src = document.getElementById("source-text");
-    const t = m.tables && (m.tables[state.fy] || m.tables.default);
+    const cite = D.citation(m, state.fy);
+    const cav = m.caveat ? m.caveat.text : null;
     src.replaceChildren(
-      el("p", { class: "small muted", style: "margin:0" }, m.source + (t ? ", " + t : "") + ", FY" + state.fy + ". " + (m.definition || "")),
+      el("p", { class: "small muted", style: "margin:0" }, cite + ". " + (m.definition || "")),
+      cav ? el("p", { class: "small muted", style: "margin:0" }, cav) : null,
       m.adjust ? el("p", { class: "small muted", style: "margin:0" }, data.cpi.note) : null,
       el("p", { class: "small muted", style: "margin:0" }, el("a", { href: "sources.html" }, "All sources, download dates and methods")));
     document.getElementById("print-footer").textContent =
       "Printed " + new Date().toISOString().slice(0, 10) + " from " + location.href + " · Group: " + group.name + " (" +
-      group.members.map((x) => data.collegeById[x.id].short_name).join(", ") + ") · Source: " + m.source + (t ? ", " + t : "") + ", FY" + state.fy + ".";
+      group.members.map((x) => data.collegeById[x.id].short_name).join(", ") + ") · Source: " + cite + ".";
   }
 
   function exportCsv(data, state) {
@@ -267,7 +278,8 @@
     rows.push([]);
     rows.push(["Measure", m.title]);
     rows.push(["Group", r.group.name]);
-    rows.push(["Source", m.source + ", FY" + state.fy]);
+    rows.push(["Source", D.citation(m, state.fy)]);
+    if (m.caveat) rows.push(["Caution", m.caveat.text]);
     if (m.adjust) rows.push(["Inflation", data.cpi.note]);
     rows.push(["Link", location.href]);
     rows.push(["License", "Compiled data CC BY 4.0, " + window.SITE_CONFIG.repo]);

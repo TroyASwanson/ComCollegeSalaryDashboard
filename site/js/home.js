@@ -57,7 +57,7 @@
       return el("tr", {},
         el("th", { scope: "row", style: "background:none;color:inherit;font-weight:700;padding:9px 12px;min-width:230px" },
           el("a", { href, text: label }),
-          el("div", { class: "flag", text: (m.tables[fy] || m.tables.default) })),
+          el("div", { class: "flag", text: D.citation(m, fy).replace(/^ICCB /, "") })),
         el("td", { text: "FY" + fy }),
         el("td", { class: "num", style: "font-weight:700" }, v == null ? "not reported" : D.fmt(m, v, { exact: true }),
           note ? el("div", { class: "flag", style: "white-space:normal;max-width:220px;margin-left:auto", text: note }) : null),
@@ -72,7 +72,8 @@
       "Actual dollars, latest year ICCB has published for each group. Select a classification to compare it across colleges and see other years.";
     document.getElementById("class-notes").textContent =
       "Source: ICCB Annual Salary Report, tables as listed. Averages are for full-time staff. “Times faculty average” divides each figure by this college's average 9-month faculty salary in the same year. " +
-      "Support staff pay is total pay actually paid, the only classified-staff pay ICCB publishes, and runs one year behind. " +
+      "Support staff pay is total pay actually paid, the only classified-staff pay ICCB publishes, and runs one year behind; " +
+      "ICCB's total-pay figures dropped statewide in FY2023 with no explanation, so compare them with earlier years with care. " +
       (c.colleges.length > 1 ? c.name + " reports to ICCB as one district (" + c.colleges.length + " colleges), so the president row is the district's chief executive (chancellor). " : "") +
       "Rank 1 is the highest.";
   }
@@ -113,8 +114,9 @@
         vs = "· " + D.pct(Math.abs(gap)) + (gap < 0 ? " below" : " above") + " group median";
       }
     }
+    const note = D.flag(data, m.id, fy, c.id);
     return card(m.label + ", FY" + fy, D.fmt(m, v, { exact: m.unit !== "usd" }), D.ordinal(r.rank) + " of " + r.n, vs,
-      m.source + (m.tables && m.tables.default ? ", " + m.tables.default : ""), href, r.rank > Math.ceil(r.n / 2));
+      (note ? note + " " : "") + D.citation(m, fy), href, r.rank > Math.ceil(r.n / 2));
   }
 
   function realCard(data, c, group) {
@@ -131,8 +133,9 @@
       return a != null && b ? a / b - 1 : null;
     });
     const all = changes.concat([chg]).filter((x) => x != null).sort((a, b) => b - a);
-    return card("Real change in full-time pay since FY" + base, D.pct(chg, true), D.ordinal(all.indexOf(chg) + 1) + " of " + all.length,
+    const warn = D.flag(data, m.id, fy, c.id) || D.flag(data, m.id, base, c.id);
+    return card("Real change in full-time pay since FY" + base + (warn ? " (see note)" : ""), D.pct(chg, true), D.ordinal(all.indexOf(chg) + 1) + " of " + all.length,
       "· actual " + D.pct(nominal, true) + ", group median " + D.pct(D.median(changes), true),
-      "ICCB Salary Reports and BLS CPI-U", "compare.html?college=" + c.id + "&metric=ft_avg_9mo&dollars=base", chg < 0);
+      (warn ? warn + " " : "") + "ICCB Salary Reports and BLS CPI-U", "compare.html?college=" + c.id + "&metric=ft_avg_9mo&dollars=base", chg < 0);
   }
 })();
