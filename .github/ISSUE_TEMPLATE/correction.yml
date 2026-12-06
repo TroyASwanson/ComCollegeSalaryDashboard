@@ -1,0 +1,24 @@
+name: Report an error
+description: Tell us about a figure that looks wrong.
+title: "Correction: "
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Link to the page
+      description: Copy the link from your browser; it includes the college, measure, group and year.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: Which college, measure and year, and what you expected to see.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source that shows the correct figure
+      description: A link to a public document (ICCB report, contract, board packet), with a page number if you have one.

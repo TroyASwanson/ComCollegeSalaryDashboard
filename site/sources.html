@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and methods · Community College Salary Dashboard</title>
+<meta name="description" content="Sources, definitions, inflation method and comparison group rules for the Community College Salary Dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="brand/seal.png">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="card prose" id="sources-intro">
+    <h1 class="page-title">Sources and methods</h1>
+    <p>Every number on this site comes from a public record. This page lists each source file with the date it was downloaded, how the figures are built, and the rules used for comparison groups.</p>
+  </section>
+  <section class="card" aria-labelledby="files-title">
+    <h2 id="files-title" style="font-size:20px">Measures</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Measure</th><th scope="col">Source</th><th scope="col">Definition</th><th scope="col">Years</th></tr></thead><tbody id="measure-rows"></tbody></table></div>
+  </section>
+  <section class="card prose" id="methods"></section>
+  <section class="card" aria-labelledby="cpi-title">
+    <h2 id="cpi-title" style="font-size:20px">Inflation index by fiscal year</h2>
+    <p class="small muted" style="margin:0" id="cpi-note"></p>
+    <div class="table-wrap"><table class="data"><thead id="cpi-head"></thead><tbody id="cpi-rows"></tbody></table></div>
+  </section>
+  <section class="card" aria-labelledby="groups-title">
+    <h2 id="groups-title" style="font-size:20px">Standard comparison groups</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Group</th><th scope="col">Rule</th><th scope="col">Colleges</th></tr></thead><tbody id="group-rows"></tbody></table></div>
+  </section>
+  <section class="card" aria-labelledby="raw-title">
+    <h2 id="raw-title" style="font-size:20px">Source files</h2>
+    <p class="small muted" style="margin:0">Each file is archived in the project repository with its download date and SHA-256 checksum.</p>
+    <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Source</th><th scope="col">File</th><th scope="col">Downloaded</th></tr></thead><tbody id="file-rows"></tbody></table></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/sources.js"></script>
+</body>
+</html>

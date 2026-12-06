@@ -1,0 +1,118 @@
+# Validation report, 2026-12-06
+
+Salary Reports: FY2016 to FY2026, 39 districts. CPI through FY2026.
+
+**PASSED**: 99 checks passed, 0 failed, 8 warnings, 0 extraction issues.
+
+## Warnings (shown as flags on the site)
+
+- FY2015: district 518 reports total pay paid ($52,240) below base salary ($54,159).
+- FY2023: district 539 reports total pay paid ($57,988) below base salary ($60,426).
+- FY2024: district 525 reports total pay paid ($109,742) below base salary ($112,182).
+- FY2024: district 530 reports total pay paid ($72,348) below base salary ($74,088).
+- FY2024: district 539 reports total pay paid ($53,262) below base salary ($63,120).
+- FY2025: district 503 reports total pay paid ($65,355) below base salary ($68,242).
+- FY2025: district 525 reports total pay paid ($114,964) below base salary ($117,076).
+- FY2025: district 530 reports total pay paid ($65,058) below base salary ($74,576).
+
+## Checks passed
+
+- FY2016 weighted average 9-month base salary: 74,455.4 vs ICCB 74,455.0
+- FY2017 weighted average 9-month base salary: 76,182.9 vs ICCB 76,183.0
+- FY2018 weighted average 9-month base salary: 78,088.7 vs ICCB 78,089.0
+- FY2019 weighted average 9-month base salary: 78,928.2 vs ICCB 78,928.0
+- FY2020 weighted average 9-month base salary: 80,468.9 vs ICCB 80,469.0
+- FY2021 weighted average 9-month base salary: 82,517.3 vs ICCB 82,517.0
+- FY2022 weighted average 9-month base salary: 84,117.9 vs ICCB 84,118.0
+- FY2023 weighted average 9-month base salary: 85,238.4 vs ICCB 85,238.0
+- FY2024 weighted average 9-month base salary: 89,420.6 vs ICCB 89,420.0
+- FY2025 weighted average 9-month base salary: 93,027.3 vs ICCB 93,027.0
+- FY2026 weighted average 9-month base salary: 95,924.4 vs ICCB 95,924.0
+- FY2016 pt_rate_ch average of reporting districts: 733.1 vs ICCB 733.0
+- FY2017 pt_rate_ch average of reporting districts: 743.2 vs ICCB 743.0
+- FY2018 pt_rate_ch average of reporting districts: 767.7 vs ICCB 768.0
+- FY2019 pt_rate_ch average of reporting districts: 784.4 vs ICCB 784.0
+- FY2020 pt_rate_ch average of reporting districts: 806.8 vs ICCB 807.0
+- FY2021 pt_rate_ch average of reporting districts: 816.5 vs ICCB 817.0
+- FY2022 pt_rate_ch average of reporting districts: 837.7 vs ICCB 838.0
+- FY2023 pt_rate_ch average of reporting districts: 865.3 vs ICCB 865.0
+- FY2024 pt_rate_ch average of reporting districts: 888.6 vs ICCB 889.0
+- FY2025 pt_rate_ch average of reporting districts: 917.1 vs ICCB 917.0
+- FY2026 pt_rate_ch average of reporting districts: 945.0 vs ICCB 945.0
+- FY2016 overload_rate_ch average of reporting districts: 852.7 vs ICCB 853.0
+- FY2017 overload_rate_ch average of reporting districts: 862.6 vs ICCB 863.0
+- FY2018 overload_rate_ch average of reporting districts: 891.1 vs ICCB 891.0
+- FY2019 overload_rate_ch average of reporting districts: 910.0 vs ICCB 910.0
+- FY2020 overload_rate_ch average of reporting districts: 928.2 vs ICCB 928.0
+- FY2021 overload_rate_ch average of reporting districts: 942.2 vs ICCB 942.0
+- FY2022 overload_rate_ch average of reporting districts: 956.8 vs ICCB 957.0
+- FY2023 overload_rate_ch average of reporting districts: 976.6 vs ICCB 977.0
+- FY2024 overload_rate_ch average of reporting districts: 999.7 vs ICCB 1,000.0
+- FY2025 overload_rate_ch average of reporting districts: 1,029.7 vs ICCB 1,030.0
+- FY2026 overload_rate_ch average of reporting districts: 1,068.8 vs ICCB 1,069.0
+- FY2016 summer_rate_ch average of reporting districts: 961.3 vs ICCB 961.0
+- FY2017 summer_rate_ch average of reporting districts: 975.8 vs ICCB 976.0
+- FY2018 summer_rate_ch average of reporting districts: 1,007.0 vs ICCB 1,007.0
+- FY2019 summer_rate_ch average of reporting districts: 1,017.6 vs ICCB 1,018.0
+- FY2020 summer_rate_ch average of reporting districts: 1,045.4 vs ICCB 1,045.0
+- FY2021 summer_rate_ch average of reporting districts: 1,063.0 vs ICCB 1,063.0
+- FY2022 summer_rate_ch average of reporting districts: 1,076.5 vs ICCB 1,076.0
+- FY2023 summer_rate_ch average of reporting districts: 1,126.5 vs ICCB 1,126.0
+- FY2024 summer_rate_ch average of reporting districts: 1,186.4 vs ICCB 1,186.0
+- FY2025 summer_rate_ch average of reporting districts: 1,229.6 vs ICCB 1,230.0
+- FY2026 summer_rate_ch average of reporting districts: 1,260.4 vs ICCB 1,260.0
+- FY2016 sched_ma_min average of reporting districts: 44,001.0 vs ICCB 44,001.0
+- FY2017 sched_ma_min average of reporting districts: 44,683.9 vs ICCB 44,684.0
+- FY2018 sched_ma_min average of reporting districts: 45,415.5 vs ICCB 45,416.0
+- FY2019 sched_ma_min average of reporting districts: 46,040.3 vs ICCB 46,040.0
+- FY2020 sched_ma_min average of reporting districts: 47,017.9 vs ICCB 47,018.0
+- FY2021 sched_ma_min average of reporting districts: 47,830.7 vs ICCB 47,831.0
+- FY2022 sched_ma_min average of reporting districts: 48,760.4 vs ICCB 48,760.0
+- FY2023 sched_ma_min average of reporting districts: 49,132.7 vs ICCB 49,133.0
+- FY2024 sched_ma_min average of reporting districts: 51,040.4 vs ICCB 51,040.0
+- FY2025 sched_ma_min average of reporting districts: 52,470.6 vs ICCB 52,471.0
+- FY2026 sched_ma_min average of reporting districts: 53,457.7 vs ICCB 53,458.0
+- FY2016 sched_ma_5yr average of reporting districts: 49,945.9 vs ICCB 49,946.0
+- FY2017 sched_ma_5yr average of reporting districts: 50,668.8 vs ICCB 50,669.0
+- FY2018 sched_ma_5yr average of reporting districts: 50,968.7 vs ICCB 50,969.0
+- FY2019 sched_ma_5yr average of reporting districts: 52,568.3 vs ICCB 52,568.0
+- FY2020 sched_ma_5yr average of reporting districts: 53,720.9 vs ICCB 53,721.0
+- FY2021 sched_ma_5yr average of reporting districts: 54,295.5 vs ICCB 54,296.0
+- FY2022 sched_ma_5yr average of reporting districts: 54,511.9 vs ICCB 54,512.0
+- FY2023 sched_ma_5yr average of reporting districts: 54,904.1 vs ICCB 54,904.0
+- FY2024 sched_ma_5yr average of reporting districts: 56,924.4 vs ICCB 56,924.0
+- FY2025 sched_ma_5yr average of reporting districts: 58,774.6 vs ICCB 58,775.0
+- FY2026 sched_ma_5yr average of reporting districts: 60,075.3 vs ICCB 60,075.0
+- FY2016 sched_ma_max_5yr average of reporting districts: 57,879.3 vs ICCB 57,879.0
+- FY2017 sched_ma_max_5yr average of reporting districts: 59,289.4 vs ICCB 59,289.0
+- FY2018 sched_ma_max_5yr average of reporting districts: 59,573.6 vs ICCB 59,574.0
+- FY2019 sched_ma_max_5yr average of reporting districts: 61,712.5 vs ICCB 61,713.0
+- FY2020 sched_ma_max_5yr average of reporting districts: 62,687.5 vs ICCB 62,687.0
+- FY2021 sched_ma_max_5yr average of reporting districts: 64,287.1 vs ICCB 64,287.0
+- FY2022 sched_ma_max_5yr average of reporting districts: 63,892.1 vs ICCB 63,892.0
+- FY2023 sched_ma_max_5yr average of reporting districts: 64,238.1 vs ICCB 64,238.0
+- FY2024 sched_ma_max_5yr average of reporting districts: 66,731.0 vs ICCB 66,731.0
+- FY2025 sched_ma_max_5yr average of reporting districts: 67,880.5 vs ICCB 67,880.0
+- FY2026 sched_ma_max_5yr average of reporting districts: 69,820.9 vs ICCB 69,821.0
+- FY2016 sched_doc_max average of reporting districts: 98,877.1 vs ICCB 98,877.0
+- FY2017 sched_doc_max average of reporting districts: 100,695.6 vs ICCB 100,696.0
+- FY2018 sched_doc_max average of reporting districts: 103,054.9 vs ICCB 103,055.0
+- FY2019 sched_doc_max average of reporting districts: 103,949.7 vs ICCB 103,950.0
+- FY2020 sched_doc_max average of reporting districts: 105,875.3 vs ICCB 105,875.0
+- FY2021 sched_doc_max average of reporting districts: 107,136.9 vs ICCB 107,137.0
+- FY2022 sched_doc_max average of reporting districts: 108,468.2 vs ICCB 108,468.0
+- FY2023 sched_doc_max average of reporting districts: 107,607.0 vs ICCB 107,607.0
+- FY2024 sched_doc_max average of reporting districts: 111,505.0 vs ICCB 111,505.0
+- FY2025 sched_doc_max average of reporting districts: 111,922.2 vs ICCB 111,922.0
+- FY2026 sched_doc_max average of reporting districts: 115,908.9 vs ICCB 115,909.0
+- FY2015 statewide extra pay equals total minus base: 14,926.0 vs ICCB 14,926.0
+- FY2016 statewide extra pay equals total minus base: 15,431.0 vs ICCB 15,431.0
+- FY2017 statewide extra pay equals total minus base: 17,474.0 vs ICCB 17,474.0
+- FY2018 statewide extra pay equals total minus base: 20,333.0 vs ICCB 20,333.0
+- FY2019 statewide extra pay equals total minus base: 22,086.0 vs ICCB 22,085.0
+- FY2020 statewide extra pay equals total minus base: 24,726.0 vs ICCB 24,726.0
+- FY2021 statewide extra pay equals total minus base: 28,082.0 vs ICCB 28,082.0
+- FY2022 statewide extra pay equals total minus base: 29,795.0 vs ICCB 29,795.0
+- FY2023 statewide extra pay equals total minus base: 22,874.0 vs ICCB 22,874.0
+- FY2024 statewide extra pay equals total minus base: 19,402.0 vs ICCB 19,402.0
+- FY2025 statewide extra pay equals total minus base: 19,961.0 vs ICCB 19,961.0

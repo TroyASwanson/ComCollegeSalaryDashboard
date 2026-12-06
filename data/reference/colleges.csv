@@ -1,0 +1,49 @@
+college_id,name,short_name,district_number,district_name,city,county,region,peer_group,cpi_area,aliases
+kaskaskia,Kaskaskia College,Kaskaskia,501,Kaskaskia,Centralia,Marion,downstate,II,midwest,Kaskaskia
+dupage,College of DuPage,DuPage,502,DuPage,Glen Ellyn,DuPage,collar,VII,chicago,DuPage|College of DuPage
+black-hawk,Black Hawk College,Black Hawk,503,Black Hawk,Moline,Rock Island,downstate,IV,midwest,Black Hawk
+triton,Triton College,Triton,504,Triton,River Grove,Cook,cook,VII,chicago,Triton
+parkland,Parkland College,Parkland,505,Parkland,Champaign,Champaign,downstate,IV,midwest,Parkland
+sauk-valley,Sauk Valley Community College,Sauk Valley,506,Sauk Valley,Dixon,Lee,downstate,II,midwest,Sauk Valley|Sauk
+danville,Danville Area Community College,Danville,507,Danville Area,Danville,Vermilion,downstate,II,midwest,Danville
+ccc-daley,Richard J. Daley College,Daley,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Daley|Richard J. Daley|Richard J Daley
+ccc-kennedy-king,Kennedy-King College,Kennedy-King,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Kennedy-King|Kennedy King
+ccc-malcolm-x,Malcolm X College,Malcolm X,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Malcolm X
+ccc-olive-harvey,Olive-Harvey College,Olive-Harvey,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Olive-Harvey|Olive Harvey
+ccc-truman,Harry S Truman College,Truman,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Truman|Harry S Truman|Harry S. Truman
+ccc-harold-washington,Harold Washington College,Harold Washington,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Harold Washington|Washington
+ccc-wright,Wilbur Wright College,Wright,508,City Colleges of Chicago,Chicago,Cook,cook,VI,chicago,Wright|Wilbur Wright
+elgin,Elgin Community College,Elgin,509,Elgin,Elgin,Kane,collar,V,chicago,Elgin
+south-suburban,South Suburban College,South Suburban,510,South Suburban,South Holland,Cook,cook,V,chicago,South Suburban|Thornton
+rock-valley,Rock Valley College,Rock Valley,511,Rock Valley,Rockford,Winnebago,downstate,IV,midwest,Rock Valley
+harper,William Rainey Harper College,Harper,512,Harper,Palatine,Cook,cook,VII,chicago,Harper|William Rainey Harper
+illinois-valley,Illinois Valley Community College,Illinois Valley,513,Illinois Valley,Oglesby,LaSalle,downstate,III,midwest,Illinois Valley
+illinois-central,Illinois Central College,Illinois Central,514,Illinois Central,East Peoria,Tazewell,downstate,IV,midwest,Illinois Central
+prairie-state,Prairie State College,Prairie State,515,Prairie State,Chicago Heights,Cook,cook,V,chicago,Prairie State
+waubonsee,Waubonsee Community College,Waubonsee,516,Waubonsee,Sugar Grove,Kane,collar,V,chicago,Waubonsee
+lake-land,Lake Land College,Lake Land,517,Lake Land,Mattoon,Coles,downstate,III,midwest,Lake Land
+sandburg,Carl Sandburg College,Carl Sandburg,518,Carl Sandburg,Galesburg,Knox,downstate,I,midwest,Carl Sandburg|Sandburg
+highland,Highland Community College,Highland,519,Highland,Freeport,Stephenson,downstate,II,midwest,Highland
+kankakee,Kankakee Community College,Kankakee,520,Kankakee,Kankakee,Kankakee,downstate,III,midwest,Kankakee
+rend-lake,Rend Lake College,Rend Lake,521,Rend Lake,Ina,Jefferson,downstate,II,midwest,Rend Lake
+southwestern,Southwestern Illinois College,Southwestern,522,Southwestern Illinois,Belleville,St. Clair,downstate,IV,midwest,Southwestern|Southwestern Illinois|Belleville
+kishwaukee,Kishwaukee College,Kishwaukee,523,Kishwaukee,Malta,DeKalb,downstate,II,midwest,Kishwaukee
+moraine-valley,Moraine Valley Community College,Moraine Valley,524,Moraine Valley,Palos Hills,Cook,cook,VII,chicago,Moraine Valley
+joliet,Joliet Junior College,Joliet,525,Joliet,Joliet,Will,collar,VII,chicago,Joliet|Joliet Junior
+lincoln-land,Lincoln Land Community College,Lincoln Land,526,Lincoln Land,Springfield,Sangamon,downstate,IV,midwest,Lincoln Land
+morton,Morton College,Morton,527,Morton,Cicero,Cook,cook,V,chicago,Morton
+mchenry,McHenry County College,McHenry,528,McHenry County,Crystal Lake,McHenry,collar,III,chicago,McHenry|McHenry County
+iecc-frontier,Frontier Community College,Frontier,529,Illinois Eastern,Fairfield,Wayne,downstate,III,midwest,Frontier
+iecc-lincoln-trail,Lincoln Trail College,Lincoln Trail,529,Illinois Eastern,Robinson,Crawford,downstate,III,midwest,Lincoln Trail
+iecc-olney-central,Olney Central College,Olney Central,529,Illinois Eastern,Olney,Richland,downstate,III,midwest,Olney Central|Olney
+iecc-wabash-valley,Wabash Valley College,Wabash Valley,529,Illinois Eastern,Mt. Carmel,Wabash,downstate,III,midwest,Wabash Valley|Wabash
+logan,John A. Logan College,John A. Logan,530,John A. Logan,Carterville,Williamson,downstate,III,midwest,John A. Logan|John A Logan|Logan
+shawnee,Shawnee Community College,Shawnee,531,Shawnee,Ullin,Pulaski,downstate,I,midwest,Shawnee
+lake-county,College of Lake County,Lake County,532,Lake County,Grayslake,Lake,collar,VII,chicago,Lake County|College of Lake County
+southeastern,Southeastern Illinois College,Southeastern,533,Southeastern Illinois,Harrisburg,Saline,downstate,I,midwest,Southeastern|Southeastern Illinois
+spoon-river,Spoon River College,Spoon River,534,Spoon River,Canton,Fulton,downstate,I,midwest,Spoon River
+oakton,Oakton College,Oakton,535,Oakton,Des Plaines,Cook,cook,VII,chicago,Oakton
+lewis-clark,Lewis and Clark Community College,Lewis and Clark,536,Lewis and Clark,Godfrey,Madison,downstate,III,midwest,Lewis and Clark|Lewis & Clark
+richland,Richland Community College,Richland,537,Richland,Decatur,Macon,downstate,IV,midwest,Richland
+john-wood,John Wood Community College,John Wood,539,John Wood,Quincy,Adams,downstate,I,midwest,John Wood
+heartland,Heartland Community College,Heartland,540,Heartland,Normal,McLean,downstate,IV,midwest,Heartland
