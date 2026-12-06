@@ -1,5 +1,5 @@
 path,source,url,downloaded,bytes,sha256
-bls/cpi-u-monthly.csv,"BLS CPI-U, all items, not seasonally adjusted (public API v2)",https://api.bls.gov/publicAPI/v2/timeseries/data/,2026-12-06,21274,d139b2fa51926962d5739e51a7050e74cacff771a88b80a01f6c085335be3b1e
+bls/cpi-u-monthly.csv,"BLS CPI-U, all items, not seasonally adjusted (public API v2)",https://api.bls.gov/publicAPI/v2/timeseries/data/,2026-12-06,21558,d0ded624e62aa54167e79cf9f6654677af5f5b60cec27747dd1fc1270459a6e7
 iccb/databook/2026/dbii-1-25.xlsx,"ICCB Data Book 2026, Section II",https://www.iccb.org/wp-content/docs/databook/2026/DBII-1_25.xlsx,2026-12-06,25143,b1f0d1284368d725cdda29d4f147c7e3bf98b026564a33a54ab122bfb053b618
 iccb/databook/2026/dbii-2-25.xlsx,"ICCB Data Book 2026, Section II",https://www.iccb.org/wp-content/docs/databook/2026/DBII-2_25.xlsx,2026-12-06,24320,c98444b163556f595de444de4448d317717e838d9c730bc584962ef1490cc2e1
 iccb/databook/2026/dbii-3-25.xlsx,"ICCB Data Book 2026, Section II",https://www.iccb.org/wp-content/docs/databook/2026/DBII-3_25.xlsx,2026-12-06,25087,670214758a332a1e4e10c18dbb9e93ec5af5959af7c38b0b1d81cc14a0a74b63
