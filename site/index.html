@@ -30,7 +30,14 @@
   <section class="card" aria-labelledby="class-title">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline">
       <h2 id="class-title" style="font-size:22px">Pay by employee group</h2>
-      <span class="small muted" id="class-group"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center">
+        <span class="small" id="fac-label" style="font-weight:700">Faculty pay</span>
+        <div class="segmented" role="group" aria-labelledby="fac-label">
+          <button type="button" data-faculty="total" aria-pressed="true">Total pay</button>
+          <button type="button" data-faculty="base" aria-pressed="false">9-month base</button>
+        </div>
+        <span class="small muted" id="class-group"></span>
+      </div>
     </div>
     <div class="table-wrap">
       <table class="data">
@@ -43,8 +50,8 @@
             <th scope="col" class="num">Group median</th>
             <th scope="col" class="num">Vs. median</th>
             <th scope="col" class="num">Rank in group</th>
-            <th scope="col" class="num" id="class-col-raise">Latest raise</th>
-            <th scope="col" class="num" id="class-col-real">Real change since FY2019</th>
+            <th scope="col" class="num" id="class-col-raise" style="white-space:normal;min-width:70px">Latest raise</th>
+            <th scope="col" class="num" id="class-col-real" style="white-space:normal;min-width:110px">Real change since FY2019</th>
           </tr>
         </thead>
         <tbody id="class-rows"></tbody>

@@ -65,6 +65,26 @@
 
     collegeSel.addEventListener("change", () => { state.college = collegeSel.value; D.rememberCollege(state.college); buildGroupOptions(); render(); });
     metricSel.addEventListener("change", () => { state.metric = metricSel.value; buildYears(); render(); });
+
+    // Paired measures (faculty total pay and 9-month base): a switch between the two.
+    function setMetric(id) { state.metric = id; metricSel.value = id; buildYears(); render(); }
+    function renderPair() {
+      const m = data.metricById[state.metric];
+      const field = document.getElementById("pair-field");
+      const other = m.pair && data.metricById[m.pair.id];
+      field.style.display = other ? "" : "none";
+      if (!other) return;
+      document.getElementById("pair-label").textContent = m.pair.toggle;
+      const opts = [m, other].sort((a, b) => data.metrics.indexOf(a) - data.metrics.indexOf(b));
+      document.getElementById("pair-btns").replaceChildren(...opts.map((x) => {
+        const btn = el("button", { type: "button", text: x.pair.label, "aria-pressed": String(x.id === m.id) });
+        btn.addEventListener("click", () => { if (x.id !== state.metric) setMetric(x.id); });
+        return btn;
+      }));
+      const ty = D.years(data, m.id), oy = D.years(data, other.id);
+      document.getElementById("pair-note").textContent = ty[ty.length - 1] !== oy[oy.length - 1]
+        ? "Total pay runs a year behind base salary." : "";
+    }
     yearSel.addEventListener("change", () => { state.fy = Number(yearSel.value); render(); });
     groupSel.addEventListener("change", () => {
       const v = groupSel.value;
@@ -102,6 +122,7 @@
       document.getElementById("dollars-note").textContent = m.adjust ? "" : "Percentages are not adjusted for inflation.";
       document.getElementById("btn-base").textContent = "FY" + data.cpi.base_fy + " $";
       document.getElementById("btn-latest").textContent = "FY" + data.cpi.latest_fy + " $";
+      renderPair();
       const result = compute(data, state);
       renderChart(data, state, result);
       renderTable(data, state, result);
